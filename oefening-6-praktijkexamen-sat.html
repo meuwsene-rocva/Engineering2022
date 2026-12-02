@@ -1,0 +1,4061 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Oefening 6: Afsluitend Praktijkexamen: Oplevering (SAT), Foutzoeken &amp; Verbetervoorstel — MBO College Westpoort</title>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='2,2 24,2 30,8 30,30 2,30' fill='%23ED1A3B'/%3E%3Cpolygon points='2,25 30,25 30,30 2,30' fill='%231B1918'/%3E%3C/svg%3E">
+  <script>
+    (function () {
+      var isEmbed = false;
+      try {
+        var params = new URLSearchParams(window.location.search);
+        var val = (params.get('embed') || '').toLowerCase();
+        if (val === 'true' || val === '1') {
+          isEmbed = true;
+        }
+      } catch (e) {
+        try {
+          if (/(?:[?&])embed=(?:true|1)(?:&|$)/i.test(String((window.location && window.location.search) || ''))) {
+            isEmbed = true;
+          }
+        } catch (e2) {}
+      }
+      if (!isEmbed) {
+        try {
+          isEmbed = window.self !== window.top;
+        } catch (e) {
+          isEmbed = true;
+        }
+      }
+      if (isEmbed) {
+        document.documentElement.classList.add('is-embed');
+      }
+      document.documentElement.setAttribute('data-embed', isEmbed ? 'true' : 'false');
+      window.__WP_INITIAL_EMBED__ = isEmbed;
+    })();
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    if (window.tailwind) {
+      window.tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              westpoort: {
+                red: '#ED1A3B',
+                redDark: '#C8102E',
+                dark: '#1B1918',
+                bg: '#F4F5F7',
+                surface: '#FFFFFF',
+                border: '#E2E5EA'
+              }
+            },
+            fontFamily: {
+              sans: ['ui-sans-serif', 'system-ui', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
+              mono: ['ui-monospace', 'SFMono-Regular', 'Menlo', 'Consolas', 'monospace']
+            }
+          }
+        }
+      };
+    }
+  </script>
+  <style>
+/* MBO College Westpoort (ROC van Amsterdam) — Core Design System */
+:root {
+  --wp-red: #ED1A3B;
+  --wp-red-dark: #C8102E;
+  --wp-red-soft: #FEF2F4;
+  --wp-red-border: #FECDD3;
+  --wp-dark: #1B1918;
+  --wp-dark-soft: #2E2B29;
+  --wp-ink-muted: #52525B;
+  --wp-bg: #F4F5F7;
+  --wp-surface: #FFFFFF;
+  --wp-surface-alt: #F8FAFC;
+  --wp-border: #E2E5EA;
+  --wp-border-strong: #CBD5E1;
+  --wp-success: #15803D;
+  --wp-success-bg: #F0FDF4;
+  --wp-success-border: #86EFAC;
+  --wp-warning: #B45309;
+  --wp-warning-bg: #FFFBEB;
+  --wp-warning-border: #FCD34D;
+  --wp-error: #B91C1C;
+  --wp-error-bg: #FEF2F2;
+  --wp-error-border: #FCA5A5;
+  --wp-info: #1D4ED8;
+  --wp-info-bg: #EFF6FF;
+  --wp-info-border: #93C5FD;
+  --wp-radius-sm: 8px;
+  --wp-radius-md: 12px;
+  --wp-radius-lg: 16px;
+  --wp-shadow-sm: 0 1px 2px rgba(27, 25, 24, 0.06);
+  --wp-shadow-md: 0 4px 12px rgba(27, 25, 24, 0.08);
+  --wp-font-sans: ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --wp-font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html,
+body.wp-body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--wp-bg);
+  color: var(--wp-dark);
+  font-family: var(--wp-font-sans);
+  line-height: 1.5;
+  overflow-x: visible;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Cascade-safe visibility & accessibility helpers (beat late-injected CDN utilities) */
+[hidden] {
+  display: none !important;
+}
+
+.svg-hidden {
+  display: none !important;
+}
+
+.wp-print-only {
+  display: none;
+}
+
+.wp-sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.wp-mono {
+  font-family: var(--wp-font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+:is(button, a, input, select, textarea, [tabindex], [role="button"], .wp-hotspot):focus-visible {
+  outline: 3px solid var(--wp-red);
+  outline-offset: 2px;
+}
+
+/* Layout containers & site chrome */
+.wp-container {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+
+.wp-site-header {
+  background-color: var(--wp-surface);
+  border-top: 4px solid var(--wp-red);
+  border-bottom: 1px solid var(--wp-border);
+  box-shadow: var(--wp-shadow-sm);
+}
+
+.wp-site-header-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.625rem 1rem;
+  padding-top: 0.5rem;
+  padding-bottom: 0.5rem;
+}
+
+.wp-site-brand {
+  display: inline-flex;
+  align-items: center;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.wp-logo-svg {
+  display: block;
+  height: 44px;
+  width: auto;
+  max-width: 100%;
+  flex-shrink: 0;
+}
+
+.wp-site-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.wp-site-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.25rem 0.625rem;
+  border-radius: 9999px;
+  background-color: var(--wp-red-soft);
+  color: var(--wp-red-dark);
+  border: 1px solid var(--wp-red-border);
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wp-site-case {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--wp-ink-muted);
+}
+
+/* Suite navigation bar (rendered outside site-header so embed mode keeps it visible) */
+.wp-suite-bar-slot {
+  width: 100%;
+}
+
+.wp-suite-bar {
+  background-color: var(--wp-surface);
+  border-bottom: 1px solid var(--wp-border);
+  padding: 0.45rem 0;
+  box-shadow: var(--wp-shadow-sm);
+}
+
+.wp-suite-bar-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+}
+
+.wp-suite-bar-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  min-width: 0;
+}
+
+.wp-suite-bar-step {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.6rem;
+  border-radius: 9999px;
+  background-color: var(--wp-dark);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.wp-suite-bar-step[data-exam="true"] {
+  background-color: var(--wp-red);
+}
+
+.wp-suite-bar-label {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-main {
+  width: 100%;
+  max-width: 1320px;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 1.125rem 1rem 2rem;
+}
+
+.wp-exercise-mount {
+  width: 100%;
+  min-width: 0;
+}
+
+.wp-site-footer {
+  background-color: var(--wp-surface);
+  border-top: 1px solid var(--wp-border);
+  color: var(--wp-ink-muted);
+  font-size: 0.8125rem;
+  margin-top: 1.5rem;
+}
+
+.wp-site-footer-inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding-top: 0.875rem;
+  padding-bottom: 0.875rem;
+}
+
+/* Flex/grid overflow protection */
+.wp-site-header-inner > *,
+.wp-suite-bar-inner > *,
+.wp-workspace-grid > *,
+.wp-stage,
+.wp-workspace-stage,
+.wp-banner-slot,
+.wp-sidebar,
+.wp-card,
+.wp-hud,
+.wp-hud-top > *,
+.wp-hud-metrics > *,
+.wp-feedback-banner,
+.wp-feedback-body,
+.wp-feedback-head,
+.wp-glossary-grid > *,
+.wp-glossary-item,
+.wp-checklist-item,
+.wp-checklist-text,
+.wp-hub-view,
+.wp-hub-hero,
+.wp-hub-hero-top > *,
+.wp-hub-grid > *,
+.wp-hub-card {
+  min-width: 0;
+}
+
+/* Prevent long unbreakable strings/URLs from causing horizontal overflow */
+.wp-feedback-body,
+.wp-feedback-title,
+.wp-feedback-message,
+.wp-feedback-norm,
+.wp-glossary-item,
+.wp-glossary-term,
+.wp-glossary-desc,
+.wp-completion-title,
+.wp-completion-summary,
+.wp-checklist-text,
+.wp-hud-title,
+.wp-hud-subtitle,
+.wp-card,
+.wp-hub-title,
+.wp-hub-subtitle,
+.wp-hub-card-title,
+.wp-hub-card-summary,
+.wp-hub-card-desc {
+  overflow-wrap: anywhere;
+  max-width: 100%;
+  min-width: 0;
+}
+
+/* Surfaces & Cards */
+.wp-card {
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius-md);
+  box-shadow: var(--wp-shadow-sm);
+  padding: 1rem;
+}
+
+.wp-card-title {
+  margin: 0 0 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+  letter-spacing: -0.01em;
+}
+
+.wp-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+}
+
+.wp-stage-card {
+  padding: 0.75rem;
+}
+
+@media (max-width: 1023px) {
+  .wp-stage-card {
+    padding: 0.5rem;
+  }
+}
+
+.wp-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Responsive Workspace Grid (native zero horizontal overflow) */
+.wp-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .wp-workspace-grid {
+    grid-template-columns: minmax(0, 1fr) 340px;
+  }
+}
+
+/* Standard Exercise HUD */
+.wp-hud {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-left: 4px solid var(--wp-red);
+  border-radius: var(--wp-radius-md);
+  box-shadow: var(--wp-shadow-sm);
+  padding: 0.875rem 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.wp-hud-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.wp-hud-title-group {
+  flex: 1 1 280px;
+}
+
+.wp-hud-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem;
+  margin-bottom: 0.35rem;
+}
+
+.wp-hud-title {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.wp-hud-subtitle {
+  margin: 0.2rem 0 0;
+  font-size: 0.84rem;
+  color: var(--wp-ink-muted);
+}
+
+.wp-hud-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wp-hud-metrics {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem 1rem;
+  padding-top: 0.65rem;
+  border-top: 1px solid var(--wp-border);
+}
+
+.wp-hud-progress-wrap {
+  flex: 1 1 220px;
+  min-width: 170px;
+}
+
+.wp-hud-progress-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.3rem;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-hud-metric-label {
+  color: var(--wp-ink-muted);
+  font-weight: 600;
+}
+
+.wp-progress-track {
+  width: 100%;
+  height: 10px;
+  border-radius: 9999px;
+  background-color: var(--wp-border);
+  overflow: hidden;
+}
+
+.wp-progress-fill {
+  height: 100%;
+  width: 0%;
+  border-radius: 9999px;
+  background-color: var(--wp-red);
+  transition: width 220ms ease, background-color 220ms ease;
+}
+
+.wp-progress-fill[data-complete="true"] {
+  background-color: var(--wp-success);
+}
+
+.wp-hud-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.375rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: 9999px;
+  background-color: var(--wp-bg);
+  border: 1px solid var(--wp-border);
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--wp-dark);
+  white-space: nowrap;
+}
+
+.wp-hud-pill strong {
+  font-family: var(--wp-font-mono);
+  font-variant-numeric: tabular-nums;
+  font-weight: 800;
+}
+
+.wp-hud-errors[data-has-errors="true"] {
+  background-color: var(--wp-error-bg);
+  border-color: var(--wp-error-border);
+  color: var(--wp-error);
+}
+
+.wp-hud-score[data-pass-state="pass"] {
+  background-color: var(--wp-success-bg);
+  border-color: var(--wp-success-border);
+  color: var(--wp-success);
+}
+
+.wp-hud-score[data-pass-state="fail"] {
+  background-color: var(--wp-error-bg);
+  border-color: var(--wp-error-border);
+  color: var(--wp-error);
+}
+
+/* Glossary Drawer (clickable, never hover-only) */
+.wp-glossary-drawer {
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-top: 3px solid var(--wp-dark);
+  border-radius: var(--wp-radius-md);
+  box-shadow: var(--wp-shadow-md);
+  padding: 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.wp-glossary-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.wp-glossary-title {
+  margin: 0;
+  font-size: 0.9375rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+}
+
+.wp-glossary-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 0.75rem;
+  margin: 0;
+}
+
+.wp-glossary-item {
+  background-color: var(--wp-surface-alt);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius-sm);
+  padding: 0.65rem 0.75rem;
+}
+
+.wp-glossary-term {
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+}
+
+.wp-glossary-desc {
+  margin: 0.25rem 0 0;
+  font-size: 0.8125rem;
+  color: var(--wp-ink-muted);
+  line-height: 1.45;
+}
+
+/* Educational Feedback Banner */
+.wp-feedback-banner {
+  border-radius: var(--wp-radius-md);
+  border: 1px solid var(--wp-info-border);
+  border-left-width: 4px;
+  background-color: var(--wp-info-bg);
+  color: var(--wp-dark);
+  padding: 0.75rem 1rem;
+  margin-bottom: 0.875rem;
+}
+
+.wp-feedback-banner[data-feedback-type="success"] {
+  background-color: var(--wp-success-bg);
+  border-color: var(--wp-success-border);
+  border-left-color: var(--wp-success);
+}
+
+.wp-feedback-banner[data-feedback-type="error"] {
+  background-color: var(--wp-error-bg);
+  border-color: var(--wp-error-border);
+  border-left-color: var(--wp-error);
+}
+
+.wp-feedback-banner[data-feedback-type="warning"] {
+  background-color: var(--wp-warning-bg);
+  border-color: var(--wp-warning-border);
+  border-left-color: var(--wp-warning);
+}
+
+.wp-feedback-banner[data-feedback-type="info"] {
+  background-color: var(--wp-info-bg);
+  border-color: var(--wp-info-border);
+  border-left-color: var(--wp-info);
+}
+
+.wp-feedback-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.375rem 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.wp-feedback-title {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+}
+
+.wp-feedback-norm {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.125rem 0.5rem;
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.82);
+  border: 1px solid rgba(27, 25, 24, 0.14);
+  font-family: var(--wp-font-mono);
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-feedback-message {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--wp-dark);
+  line-height: 1.45;
+}
+
+/* Checklist */
+.wp-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.wp-checklist-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  padding: 0.55rem 0.65rem;
+  border-radius: var(--wp-radius-sm);
+  border: 1px solid var(--wp-border);
+  background-color: var(--wp-surface-alt);
+  font-size: 0.8125rem;
+  color: var(--wp-dark);
+  line-height: 1.4;
+  transition: background-color 140ms ease, border-color 140ms ease;
+}
+
+.wp-checklist-item[data-active="true"] {
+  border-color: var(--wp-red);
+  background-color: var(--wp-red-soft);
+}
+
+.wp-checklist-item[data-done="true"] {
+  border-color: var(--wp-success-border);
+  background-color: var(--wp-success-bg);
+  color: var(--wp-success);
+}
+
+.wp-check-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 20px;
+  height: 20px;
+  margin-top: 1px;
+  border-radius: 9999px;
+  border: 2px solid var(--wp-border-strong);
+  background-color: var(--wp-surface);
+  color: transparent;
+}
+
+.wp-checklist-item[data-active="true"] .wp-check-icon {
+  border-color: var(--wp-red);
+}
+
+.wp-checklist-item[data-done="true"] .wp-check-icon {
+  border-color: var(--wp-success);
+  background-color: var(--wp-success);
+  color: #FFFFFF;
+}
+
+.wp-checklist-text {
+  flex: 1 1 auto;
+  font-weight: 600;
+}
+
+/* Completion Panel */
+.wp-completion-panel {
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-success-border);
+  border-left: 5px solid var(--wp-success);
+  border-radius: var(--wp-radius-md);
+  box-shadow: var(--wp-shadow-md);
+  padding: 1.125rem 1.25rem;
+}
+
+.wp-completion-panel[data-passed="false"] {
+  border-color: var(--wp-error-border);
+  border-left-color: var(--wp-error);
+}
+
+.wp-completion-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.75rem;
+  margin-bottom: 0.4rem;
+}
+
+.wp-completion-title {
+  margin: 0;
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+}
+
+.wp-completion-summary {
+  margin: 0 0 0.85rem;
+  font-size: 0.9rem;
+  color: var(--wp-ink-muted);
+}
+
+.wp-completion-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+
+.wp-completion-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.3rem 0.7rem;
+  border-radius: var(--wp-radius-sm);
+  background-color: var(--wp-surface-alt);
+  border: 1px solid var(--wp-border);
+  font-size: 0.8125rem;
+  color: var(--wp-dark);
+}
+
+.wp-completion-stat strong {
+  font-family: var(--wp-font-mono);
+  font-weight: 800;
+}
+
+.wp-completion-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.625rem;
+}
+
+.wp-completion-extra {
+  margin-top: 1rem;
+}
+
+.wp-completion-extra:empty {
+  display: none;
+}
+
+/* Suite Hub Dashboard (generic classes — zero forbidden tokens) */
+.wp-hub-view {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.wp-hub-hero {
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-top: 4px solid var(--wp-red);
+  border-radius: var(--wp-radius-lg);
+  box-shadow: var(--wp-shadow-sm);
+  padding: 1.25rem 1.375rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.wp-hub-hero-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.wp-hub-hero-copy {
+  flex: 1 1 360px;
+}
+
+.wp-hub-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.2rem 0.65rem;
+  border-radius: 9999px;
+  background-color: var(--wp-dark);
+  color: #FFFFFF;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.wp-hub-title {
+  margin: 0;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.wp-hub-subtitle {
+  margin: 0.4rem 0 0;
+  font-size: 0.9375rem;
+  color: var(--wp-ink-muted);
+  max-width: 66ch;
+}
+
+.wp-hub-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wp-hub-progress-box {
+  background-color: var(--wp-surface-alt);
+  border: 1px solid var(--wp-border);
+  border-radius: var(--wp-radius-md);
+  padding: 0.8rem 1rem;
+}
+
+.wp-hub-progress-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.45rem;
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-hub-progress-count {
+  font-family: var(--wp-font-mono);
+  color: var(--wp-red-dark);
+  font-weight: 800;
+}
+
+.wp-hub-confirm-strip {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--wp-radius-sm);
+  background-color: var(--wp-warning-bg);
+  border: 1px solid var(--wp-warning-border);
+}
+
+.wp-hub-confirm-text {
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-hub-confirm-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.wp-hub-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1rem;
+}
+
+@media (min-width: 640px) {
+  .wp-hub-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 1024px) {
+  .wp-hub-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+}
+
+.wp-hub-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: stretch;
+  gap: 0.75rem;
+  width: 100%;
+  text-align: left;
+  font-family: inherit;
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-top: 4px solid var(--wp-dark);
+  border-radius: var(--wp-radius-md);
+  box-shadow: var(--wp-shadow-sm);
+  padding: 1.05rem 1.1rem;
+  cursor: pointer;
+  color: var(--wp-dark);
+  transition: transform 140ms ease, box-shadow 140ms ease, border-color 140ms ease;
+}
+
+.wp-hub-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--wp-shadow-md);
+  border-color: var(--wp-border-strong);
+  border-top-color: var(--wp-red);
+}
+
+.wp-hub-card[data-exam="true"] {
+  border-top-color: var(--wp-red);
+}
+
+.wp-hub-card[data-status="completed"] {
+  border-top-color: var(--wp-success);
+}
+
+.wp-hub-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.wp-hub-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.4rem;
+}
+
+.wp-hub-card-num {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 6px;
+  background-color: var(--wp-dark);
+  color: #FFFFFF;
+  font-size: 0.75rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.wp-hub-card[data-exam="true"] .wp-hub-card-num {
+  background-color: var(--wp-red);
+}
+
+.wp-hub-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.wp-hub-card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--wp-dark);
+  line-height: 1.3;
+}
+
+.wp-hub-card-summary {
+  margin: 0;
+  font-size: 0.83rem;
+  color: var(--wp-ink-muted);
+  line-height: 1.48;
+}
+
+.wp-hub-card-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem;
+  margin-top: 0.15rem;
+}
+
+.wp-kd-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.45rem;
+  border-radius: 6px;
+  background-color: var(--wp-bg);
+  border: 1px solid var(--wp-border);
+  font-family: var(--wp-font-mono);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--wp-dark);
+}
+
+.wp-hub-card-footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-top: 0.7rem;
+  border-top: 1px solid var(--wp-border);
+}
+
+.wp-hub-status {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.2rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--wp-border);
+  background-color: var(--wp-surface-alt);
+  color: var(--wp-ink-muted);
+}
+
+.wp-hub-status[data-state="completed"] {
+  background-color: var(--wp-success-bg);
+  border-color: var(--wp-success-border);
+  color: var(--wp-success);
+}
+
+.wp-hub-status[data-state="in_progress"] {
+  background-color: var(--wp-info-bg);
+  border-color: var(--wp-info-border);
+  color: var(--wp-info);
+}
+
+.wp-hub-status[data-state="failed"] {
+  background-color: var(--wp-error-bg);
+  border-color: var(--wp-error-border);
+  color: var(--wp-error);
+}
+
+.wp-hub-cta {
+  font-size: 0.84rem;
+  font-weight: 800;
+  color: var(--wp-red-dark);
+  white-space: nowrap;
+}
+
+/* Touch Targets (>= 44x44 CSS px) & Controls */
+.wp-btn,
+.wp-input,
+.wp-select,
+.wp-tab,
+button,
+select,
+input:not([type="checkbox"]):not([type="radio"]):not([type="range"]) {
+  min-height: 44px;
+  touch-action: manipulation;
+}
+
+.wp-btn,
+.wp-tab,
+button {
+  min-width: 44px;
+}
+
+input[type="checkbox"],
+input[type="radio"] {
+  min-width: 24px;
+  min-height: 24px;
+  accent-color: var(--wp-red);
+  cursor: pointer;
+}
+
+input[type="range"] {
+  min-height: 44px;
+  accent-color: var(--wp-red);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wp-check-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  min-width: 44px;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.wp-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--wp-radius-sm);
+  font-family: inherit;
+  font-size: 0.875rem;
+  font-weight: 700;
+  line-height: 1.25;
+  cursor: pointer;
+  border: 1px solid var(--wp-border-strong);
+  background-color: var(--wp-surface);
+  color: var(--wp-dark);
+  white-space: nowrap;
+  transition: background-color 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.wp-btn:hover:not(:disabled) {
+  background-color: var(--wp-bg);
+  border-color: var(--wp-dark);
+}
+
+.wp-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.wp-btn-primary {
+  background-color: var(--wp-red);
+  border-color: var(--wp-red-dark);
+  color: #FFFFFF;
+}
+
+.wp-btn-primary:hover:not(:disabled) {
+  background-color: var(--wp-red-dark);
+  border-color: var(--wp-red-dark);
+  color: #FFFFFF;
+}
+
+.wp-btn-dark {
+  background-color: var(--wp-dark);
+  border-color: var(--wp-dark);
+  color: #FFFFFF;
+}
+
+.wp-btn-dark:hover:not(:disabled) {
+  background-color: var(--wp-dark-soft);
+  color: #FFFFFF;
+}
+
+.wp-btn-secondary {
+  background-color: var(--wp-surface);
+  border-color: var(--wp-border-strong);
+  color: var(--wp-dark);
+}
+
+.wp-btn-outline {
+  background-color: var(--wp-surface);
+  border-color: var(--wp-dark);
+  color: var(--wp-dark);
+}
+
+.wp-btn-outline:hover:not(:disabled) {
+  background-color: var(--wp-dark);
+  color: #FFFFFF;
+}
+
+.wp-btn-ghost {
+  background-color: var(--wp-surface-alt);
+  border-color: var(--wp-border);
+  color: var(--wp-dark);
+}
+
+.wp-btn-ghost:hover:not(:disabled) {
+  background-color: var(--wp-bg);
+  border-color: var(--wp-border-strong);
+}
+
+.wp-btn-danger {
+  background-color: var(--wp-red);
+  border-color: var(--wp-red-dark);
+  color: #FFFFFF;
+}
+
+.wp-btn-danger:hover:not(:disabled) {
+  background-color: var(--wp-red-dark);
+  color: #FFFFFF;
+}
+
+.wp-mute-btn[data-muted="true"] {
+  background-color: var(--wp-red-soft);
+  border-color: var(--wp-red-border);
+  color: var(--wp-red-dark);
+}
+
+.wp-icon-svg {
+  display: inline-block;
+  flex-shrink: 0;
+  vertical-align: middle;
+}
+
+.wp-input,
+.wp-select {
+  width: 100%;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--wp-radius-sm);
+  border: 1px solid var(--wp-border-strong);
+  background-color: var(--wp-surface);
+  color: var(--wp-dark);
+  font-family: inherit;
+  font-size: 0.9375rem;
+}
+
+/* Badges */
+.wp-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.15rem 0.55rem;
+  border-radius: 9999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  border: 1px solid var(--wp-border);
+  background-color: var(--wp-bg);
+  color: var(--wp-dark);
+  white-space: nowrap;
+}
+
+.wp-badge-red {
+  background-color: var(--wp-red-soft);
+  border-color: var(--wp-red-border);
+  color: var(--wp-red-dark);
+}
+
+.wp-badge-dark {
+  background-color: var(--wp-dark);
+  border-color: var(--wp-dark);
+  color: #FFFFFF;
+}
+
+.wp-badge-success {
+  background-color: var(--wp-success-bg);
+  border-color: var(--wp-success-border);
+  color: var(--wp-success);
+}
+
+.wp-badge-warning {
+  background-color: var(--wp-warning-bg);
+  border-color: var(--wp-warning-border);
+  color: var(--wp-warning);
+}
+
+.wp-badge-info {
+  background-color: var(--wp-info-bg);
+  border-color: var(--wp-info-border);
+  color: var(--wp-info);
+}
+
+/* Workplace SVGs & Interactive Hotspots */
+svg.wp-scene {
+  width: 100%;
+  height: auto;
+  max-width: 100%;
+  display: block;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.wp-hotspot {
+  cursor: pointer;
+  touch-action: manipulation;
+  outline: none;
+}
+
+.wp-hotspot:hover .wp-hotspot-ring,
+.wp-hotspot:focus-visible .wp-hotspot-ring {
+  stroke: var(--wp-red);
+  stroke-width: 2.5;
+  fill-opacity: 0.16;
+}
+
+.wp-hotspot[data-selected="true"] .wp-hotspot-ring {
+  stroke: var(--wp-red);
+  stroke-width: 3;
+  fill-opacity: 0.2;
+}
+
+.wp-hotspot[data-done="true"] .wp-hotspot-ring {
+  stroke: var(--wp-success);
+  stroke-width: 2;
+}
+
+/* Preview placeholder fallback (when an exercise module is absent in preview builds) */
+.wp-preview-placeholder {
+  background-color: var(--wp-surface);
+  border: 1px solid var(--wp-border);
+  border-left: 4px solid var(--wp-red);
+  border-radius: var(--wp-radius-md);
+  padding: 1.25rem;
+}
+
+/* Certificate (Screen Styling) */
+.wp-certificate,
+[data-testid="ex6-certificate"] {
+  background-color: var(--wp-surface);
+  border: 2px solid var(--wp-dark);
+  border-top: 8px solid var(--wp-red);
+  border-radius: var(--wp-radius-md);
+  padding: 1.5rem;
+  max-width: 780px;
+  margin: 0 auto;
+  color: var(--wp-dark);
+}
+
+.wp-cert-logo .wp-logo-svg,
+[data-testid="ex6-cert-logo"] .wp-logo-svg {
+  height: 54px;
+}
+
+/* ==========================================================================
+   Canvas LMS Embed Mode (?embed=true & auto-iframe detection)
+   Targets BOTH html.is-embed (pre-paint) and body.is-embed (runtime sync)
+   ========================================================================== */
+html.is-embed [data-wp-chrome="header"],
+body.is-embed [data-wp-chrome="header"],
+html.is-embed [data-testid="site-header"],
+body.is-embed [data-testid="site-header"],
+html.is-embed [data-wp-chrome="footer"],
+body.is-embed [data-wp-chrome="footer"],
+html.is-embed [data-testid="site-footer"],
+body.is-embed [data-testid="site-footer"] {
+  display: none !important;
+}
+
+html.is-embed .wp-main,
+body.is-embed .wp-main {
+  padding: 0.5rem 0.75rem 0.75rem;
+}
+
+html.is-embed .wp-suite-bar,
+body.is-embed .wp-suite-bar {
+  border-top: 3px solid var(--wp-red);
+  padding: 0.375rem 0;
+}
+
+html.is-embed .wp-hud,
+body.is-embed .wp-hud {
+  padding: 0.65rem 0.875rem;
+  margin-bottom: 0.65rem;
+}
+
+/* ==========================================================================
+   @media print — 1-Page A4 Portrait Certificate Isolation
+   Works identically from standalone Ex 6 AND combined suite file
+   ========================================================================== */
+@page {
+  size: A4 portrait;
+  margin: 12mm;
+}
+
+@media print {
+  * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    box-shadow: none !important;
+  }
+
+  html,
+  body,
+  body.wp-body {
+    background: #FFFFFF !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  [data-wp-chrome="header"],
+  [data-testid="site-header"],
+  [data-wp-chrome="footer"],
+  [data-testid="site-footer"],
+  [data-wp-suite-bar],
+  [data-wp-suite-bar] *,
+  [data-wp-suite-menu],
+  [data-wp-suite-menu] *,
+  [data-testid="exercise-hud"],
+  [data-testid="exercise-hud"] *,
+  [data-testid="glossary-drawer"],
+  [data-testid="glossary-drawer"] *,
+  [data-testid="feedback-banner"],
+  [data-testid="feedback-banner"] *,
+  [data-testid="checklist"],
+  [data-testid="checklist"] *,
+  [data-testid="inspector-panel"],
+  [data-testid="inspector-panel"] *,
+  [data-testid="svg-workspace"],
+  .wp-sidebar,
+  .wp-sidebar *,
+  .wp-completion-chrome,
+  .wp-completion-chrome *,
+  .wp-completion-actions,
+  .wp-completion-actions *,
+  .wp-workspace-stage:not(:has([data-testid="ex6-certificate"]:not([hidden]))),
+  .wp-workspace-stage:not(:has([data-testid="ex6-certificate"]:not([hidden]))) *,
+  .wp-workspace-stage:has([data-testid="ex6-certificate"]:not([hidden])) > :not([data-testid="ex6-certificate"]):not(:has([data-testid="ex6-certificate"]:not([hidden]))),
+  .wp-workspace-stage:has([data-testid="ex6-certificate"]:not([hidden])) > :not([data-testid="ex6-certificate"]):not(:has([data-testid="ex6-certificate"]:not([hidden]))) *,
+  .wp-completion-extra:has([data-testid="ex6-certificate"]:not([hidden])) > :not([data-testid="ex6-certificate"]):not(:has([data-testid="ex6-certificate"]:not([hidden]))),
+  .wp-completion-extra:has([data-testid="ex6-certificate"]:not([hidden])) > :not([data-testid="ex6-certificate"]):not(:has([data-testid="ex6-certificate"]:not([hidden]))) *,
+  .wp-no-print,
+  .wp-no-print *,
+  .wp-screen-only,
+  .wp-screen-only * {
+    display: none !important;
+  }
+
+  .wp-print-only {
+    display: block !important;
+  }
+
+  .wp-main,
+  .wp-exercise-mount:not([hidden]),
+  [data-testid="exercise-root"],
+  .wp-workspace-grid,
+  .wp-stage,
+  .wp-banner-slot:not([hidden]),
+  [data-testid="completion-panel"]:not([hidden]),
+  .wp-completion-extra:not([hidden]),
+  .wp-workspace-stage:has([data-testid="ex6-certificate"]:not([hidden])) {
+    display: block !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    border: none !important;
+    background: transparent !important;
+  }
+
+  .wp-certificate:not([hidden]),
+  [data-testid="ex6-certificate"]:not([hidden]) {
+    display: block !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    max-width: 186mm !important;
+    min-height: 235mm !important;
+    max-height: 260mm !important;
+    margin: 0 auto !important;
+    padding: 12mm 14mm !important;
+    border: 2px solid #1B1918 !important;
+    border-top: 8px solid #ED1A3B !important;
+    border-radius: 0 !important;
+    background: #FFFFFF !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    overflow: hidden !important;
+  }
+}
+  </style>
+</head>
+<body class="wp-body">
+  <header class="wp-site-header wp-no-print" data-testid="site-header" data-wp-chrome="header">
+    <div class="wp-container wp-site-header-inner">
+      <div class="wp-site-brand" data-testid="site-logo">
+<svg class="wp-logo-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 304 54" width="304" height="54" preserveAspectRatio="xMinYMid meet" role="img" aria-label="MBO College Westpoort — ROC van Amsterdam Engineering">
+  <polygon points="2,5 37,5 46,14 46,49 2,49" fill="#ED1A3B"/>
+  <polygon points="37,5 46,14 37,14" fill="#C8102E"/>
+  <polygon points="2,42 46,42 46,49 2,49" fill="#1B1918"/>
+  <rect x="6" y="44.5" width="14" height="2" rx="1" fill="#ED1A3B"/>
+  <polygon points="9.5,16.5 14.2,16.5 18,31.2 21.8,20.5 26.2,20.5 30,31.2 33.8,16.5 38.5,16.5 32.6,37.5 27.4,37.5 24,27.2 20.6,37.5 15.4,37.5" fill="#FFFFFF"/>
+  <rect x="52" y="9" width="1.5" height="36" rx="0.75" fill="#E2E5EA"/>
+  <text x="60" y="23" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="15" font-weight="800" fill="#1B1918">MBO College Westpoort</text>
+  <text x="60" y="43" font-family="ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif" font-size="11" font-weight="500" fill="#52525B">ROC van Amsterdam · Engineering</text>
+</svg>
+      </div>
+      <div class="wp-site-meta">
+        <span class="wp-site-badge">KD Engineering 2023 &middot; Crebo 23371 / P1 25919</span>
+        <span class="wp-site-case">Smart Pick-and-Place Module</span>
+      </div>
+    </div>
+  </header>
+
+
+
+  <main id="wp-app" class="wp-main" role="main" tabindex="-1">
+    <noscript>
+      <div class="wp-card" style="margin: 1rem auto; max-width: 640px;">
+        <p><strong>JavaScript vereist:</strong> Schakel JavaScript in om deze MBO Engineering micro-oefening te starten.</p>
+      </div>
+    </noscript>
+
+    <div id="wp-exercise-mount" class="wp-exercise-mount"></div>
+  </main>
+
+  <footer class="wp-site-footer wp-no-print" data-testid="site-footer" data-wp-chrome="footer">
+    <div class="wp-container wp-site-footer-inner">
+      <span>MBO College Westpoort (ROC van Amsterdam) &mdash; Technicus engineering (MBO-4, Crebonr. 25919)</span>
+      <span>Kwalificatiedossier Engineering 2023 (Crebonr. 23371) &middot; Smart Pick-and-Place Module</span>
+    </div>
+  </footer>
+
+  <script>
+    window.__WP_CONFIG__ = /*WP_CONFIG_START*/{"mode":"standalone","lockedExerciseId":"ex6","school":"MBO College Westpoort (ROC van Amsterdam)","caseTheme":"Smart Pick-and-Place Module (Geautomatiseerde industriële sorteer- \u0026 transportcel)","qualification":{"name":"Kwalificatiedossier mbo — Engineering","shortName":"KD Engineering 2023","creboDossier":"23371","version":"Gewijzigd 2023","validFrom":"01-08-2023","validatedOn":"09-03-2023","validatedBy":"Sectorkamer Techniek en gebouwde omgeving","domain":"Techniek en procesindustrie (Crebonr. 79020)","domainCrebo":"79020","profile":"P1 Technicus engineering","creboProfile":"25919","level":"MBO-niveau 4","eqfLevel":"EQF-niveau 4","typification":"middenkaderopleiding"},"kdKerntaken":{"B1-K1":{"part":"Basisdeel","title":"Ontwerpt producten of systemen"},"B1-K2":{"part":"Basisdeel","title":"Begeleidt werk"},"P1-K2":{"part":"Profiel P1","title":"Levert een product, installatie en/of systeem op"}},"kdWerkprocessen":{"P1-K2-W1":{"part":"Profiel P1","kerntaak":"P1-K2","title":"Levert een product, installatie en/of systeem op"},"P1-K2-W2":{"part":"Profiel P1","kerntaak":"P1-K2","title":"Doet verbetervoorstellen voor een product, installatie en/of systeem"},"P1-K2-W3":{"part":"Profiel P1","kerntaak":"P1-K2","title":"Evalueert een opgeleverd product, installatie en/of systeem"}},"logoSvg":"\u003csvg class=\"wp-logo-svg\" xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 304 54\" width=\"304\" height=\"54\" preserveAspectRatio=\"xMinYMid meet\" role=\"img\" aria-label=\"MBO College Westpoort — ROC van Amsterdam Engineering\"\u003e\n  \u003cpolygon points=\"2,5 37,5 46,14 46,49 2,49\" fill=\"#ED1A3B\"/\u003e\n  \u003cpolygon points=\"37,5 46,14 37,14\" fill=\"#C8102E\"/\u003e\n  \u003cpolygon points=\"2,42 46,42 46,49 2,49\" fill=\"#1B1918\"/\u003e\n  \u003crect x=\"6\" y=\"44.5\" width=\"14\" height=\"2\" rx=\"1\" fill=\"#ED1A3B\"/\u003e\n  \u003cpolygon points=\"9.5,16.5 14.2,16.5 18,31.2 21.8,20.5 26.2,20.5 30,31.2 33.8,16.5 38.5,16.5 32.6,37.5 27.4,37.5 24,27.2 20.6,37.5 15.4,37.5\" fill=\"#FFFFFF\"/\u003e\n  \u003crect x=\"52\" y=\"9\" width=\"1.5\" height=\"36\" rx=\"0.75\" fill=\"#E2E5EA\"/\u003e\n  \u003ctext x=\"60\" y=\"23\" font-family=\"ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif\" font-size=\"15\" font-weight=\"800\" fill=\"#1B1918\"\u003eMBO College Westpoort\u003c/text\u003e\n  \u003ctext x=\"60\" y=\"43\" font-family=\"ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif\" font-size=\"11\" font-weight=\"500\" fill=\"#52525B\"\u003eROC van Amsterdam · Engineering\u003c/text\u003e\n\u003c/svg\u003e","exercises":[{"id":"ex6","number":6,"title":"Afsluitend Praktijkexamen: Oplevering (SAT), Foutzoeken \u0026 Verbetervoorstel","shortTitle":"Praktijkexamen (SAT)","difficulty":"Praktijkexamen","kdCodes":["P1-K2-W1","P1-K2-W2","P1-K2-W3","B1-K1","B1-K2"],"norms":["NEN 3140 (R_PE ≤ 0,3 Ω)","NEN-EN-IEC 60204-1","SAT-testprotocol","CE \u0026 opleverdossier"],"durationMin":15,"embedHeight":940,"isExam":true,"passThreshold":80,"summary":"Meet veilig door met de multimeter (NEN 3140 / IEC 60204-1), los SAT-storingen (ALARM E-204) op, prioriteer verbetervoorstellen, controleer het opleverdossier en behaal het printbare praktijkcertificaat (≥ 80%)."}]}/*WP_CONFIG_END*/;
+  </script>
+  <script>
+;(function (global) {
+  'use strict';
+
+  var WP = (global.WP = global.WP || {});
+  global.WestpoortCore = WP;
+
+  var STORAGE_PREFIX = 'wp_eng2023_v1_';
+  var MUTE_KEY = 'muted';
+
+  var audioCtx = null;
+  var hasGesture = false;
+  var muted = false;
+  var hydrated = false;
+  var explicitlySetBeforeHydrate = false;
+
+  var ICON_SOUND_ON =
+    '<svg class="wp-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>' +
+    '<path d="M15.54 8.46a5 5 0 0 1 0 7.07"/>' +
+    '<path d="M19.07 4.93a10 10 0 0 1 0 14.14"/>' +
+    '</svg>';
+
+  var ICON_SOUND_OFF =
+    '<svg class="wp-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5" fill="currentColor" stroke="none"/>' +
+    '<line x1="22" y1="9" x2="16" y2="15"/>' +
+    '<line x1="16" y1="9" x2="22" y2="15"/>' +
+    '</svg>';
+
+  function readMutedDirect() {
+    try {
+      var ls = global.localStorage;
+      if (!ls) return false;
+      var raw = ls.getItem(STORAGE_PREFIX + MUTE_KEY);
+      if (raw === null || raw === undefined) return false;
+      return Boolean(JSON.parse(raw));
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function writeMutedDirect(val) {
+    try {
+      var ls = global.localStorage;
+      if (ls) {
+        ls.setItem(STORAGE_PREFIX + MUTE_KEY, JSON.stringify(Boolean(val)));
+      }
+    } catch (e) {
+      // Restricted iframe / sandboxed storage: keep in-memory state cleanly
+    }
+  }
+
+  function bindGestureTrackers() {
+    if (typeof document === 'undefined' || typeof document.addEventListener !== 'function') {
+      return;
+    }
+    var events = ['pointerdown', 'keydown', 'click', 'touchstart'];
+    function onGesture(ev) {
+      if (!ev || ev.isTrusted !== true) {
+        return;
+      }
+      hasGesture = true;
+      for (var i = 0; i < events.length; i++) {
+        try {
+          document.removeEventListener(events[i], onGesture, true);
+        } catch (e) {}
+      }
+    }
+    for (var j = 0; j < events.length; j++) {
+      try {
+        document.addEventListener(events[j], onGesture, { capture: true, passive: true });
+      } catch (e) {
+        try {
+          document.addEventListener(events[j], onGesture, true);
+        } catch (e2) {}
+      }
+    }
+  }
+
+  bindGestureTrackers();
+
+  function isMuted() {
+    if (!hydrated) {
+      hydrated = true;
+      if (WP.storage && typeof WP.storage.get === 'function') {
+        muted = Boolean(WP.storage.get(MUTE_KEY, false));
+      } else {
+        muted = readMutedDirect();
+      }
+    }
+    return muted;
+  }
+
+  function _hydrate() {
+    if (WP.storage && typeof WP.storage.get === 'function') {
+      if (explicitlySetBeforeHydrate) {
+        WP.storage.set(MUTE_KEY, muted);
+        explicitlySetBeforeHydrate = false;
+      } else {
+        muted = Boolean(WP.storage.get(MUTE_KEY, muted));
+      }
+      hydrated = true;
+    } else if (!hydrated) {
+      muted = readMutedDirect();
+      hydrated = true;
+    }
+    syncButtons();
+  }
+
+  function setMuted(nextValue) {
+    var next = Boolean(nextValue);
+    muted = next;
+    hydrated = true;
+    if (WP.storage && typeof WP.storage.set === 'function') {
+      WP.storage.set(MUTE_KEY, next);
+      explicitlySetBeforeHydrate = false;
+    } else {
+      explicitlySetBeforeHydrate = true;
+      writeMutedDirect(next);
+    }
+    syncButtons();
+    return next;
+  }
+
+  function toggleMute() {
+    var next = setMuted(!isMuted());
+    if (!next) {
+      playClick();
+    }
+    return next;
+  }
+
+  function syncButtons(root) {
+    var scope = root || (typeof document !== 'undefined' ? document : null);
+    if (!scope || typeof scope.querySelectorAll !== 'function') return;
+    var currentMuted = isMuted();
+    var buttons = scope.querySelectorAll('[data-testid="btn-mute-toggle"]');
+    for (var i = 0; i < buttons.length; i++) {
+      var btn = buttons[i];
+      btn.setAttribute('aria-pressed', currentMuted ? 'true' : 'false');
+      btn.setAttribute('data-muted', currentMuted ? 'true' : 'false');
+      btn.setAttribute(
+        'aria-label',
+        currentMuted
+          ? 'Geluid aanzetten (geluid is gedempt)'
+          : 'Geluid dempen (geluid staat aan)'
+      );
+      btn.innerHTML =
+        (currentMuted ? ICON_SOUND_OFF : ICON_SOUND_ON) +
+        '<span class="wp-mute-label">' +
+        (currentMuted ? 'Geluid uit' : 'Geluid aan') +
+        '</span>';
+    }
+  }
+
+  function getMuteButtonHtml() {
+    var currentMuted = isMuted();
+    return (
+      '<button type="button" class="wp-btn wp-btn-ghost wp-mute-btn" ' +
+      'data-testid="btn-mute-toggle" ' +
+      'aria-pressed="' + (currentMuted ? 'true' : 'false') + '" ' +
+      'data-muted="' + (currentMuted ? 'true' : 'false') + '" ' +
+      'aria-label="' +
+      (currentMuted
+        ? 'Geluid aanzetten (geluid is gedempt)'
+        : 'Geluid dempen (geluid staat aan)') +
+      '">' +
+      (currentMuted ? ICON_SOUND_OFF : ICON_SOUND_ON) +
+      '<span class="wp-mute-label">' +
+      (currentMuted ? 'Geluid uit' : 'Geluid aan') +
+      '</span></button>'
+    );
+  }
+
+  function getContext() {
+    if (isMuted()) return null;
+    if (typeof navigator !== 'undefined' && navigator.userActivation) {
+      if (!navigator.userActivation.hasBeenActive) {
+        return null;
+      }
+    } else if (!hasGesture) {
+      return null;
+    }
+    try {
+      var AC = global.AudioContext || global.webkitAudioContext;
+      if (typeof AC !== 'function') return null;
+      if (!audioCtx || audioCtx.state === 'closed') {
+        audioCtx = new AC();
+      }
+      if (audioCtx.state === 'suspended' && typeof audioCtx.resume === 'function') {
+        var resumePromise = audioCtx.resume();
+        if (resumePromise && typeof resumePromise.catch === 'function') {
+          resumePromise.catch(function () {});
+        }
+      }
+      return audioCtx;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function scheduleTone(ctx, opts) {
+    if (!ctx) return;
+    try {
+      var osc = ctx.createOscillator();
+      var gain = ctx.createGain();
+      var startOffset = typeof opts.startOffset === 'number' ? opts.startOffset : 0;
+      var duration = Math.max(0.015, typeof opts.duration === 'number' ? opts.duration : 0.08);
+      var peakGain = Math.max(0.0005, typeof opts.peakGain === 'number' ? opts.peakGain : 0.07);
+      var startFreq = Math.max(20, typeof opts.startFreq === 'number' ? opts.startFreq : 440);
+      var endFreq = typeof opts.endFreq === 'number' ? Math.max(20, opts.endFreq) : startFreq;
+
+      var t0 = ctx.currentTime + startOffset;
+      var t1 = t0 + duration;
+      var attack = Math.min(0.01, duration * 0.25);
+
+      osc.type = opts.type || 'sine';
+      osc.frequency.setValueAtTime(startFreq, t0);
+      if (endFreq !== startFreq) {
+        osc.frequency.exponentialRampToValueAtTime(endFreq, t1);
+      }
+
+      gain.gain.setValueAtTime(0.0001, t0);
+      gain.gain.exponentialRampToValueAtTime(peakGain, t0 + attack);
+      gain.gain.exponentialRampToValueAtTime(0.0001, t1);
+
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+
+      osc.onended = function () {
+        try { osc.disconnect(); } catch (e) {}
+        try { gain.disconnect(); } catch (e2) {}
+      };
+
+      osc.start(t0);
+      osc.stop(t1 + 0.02);
+    } catch (e) {
+      // Never propagate Web Audio errors
+    }
+  }
+
+  function playClick() {
+    var ctx = getContext();
+    if (!ctx) return;
+    scheduleTone(ctx, {
+      type: 'triangle',
+      startFreq: 680,
+      endFreq: 420,
+      startOffset: 0,
+      duration: 0.025,
+      peakGain: 0.06
+    });
+  }
+
+  function playSuccess() {
+    var ctx = getContext();
+    if (!ctx) return;
+    scheduleTone(ctx, {
+      type: 'sine',
+      startFreq: 523.25,
+      endFreq: 523.25,
+      startOffset: 0,
+      duration: 0.085,
+      peakGain: 0.08
+    });
+    scheduleTone(ctx, {
+      type: 'sine',
+      startFreq: 659.25,
+      endFreq: 659.25,
+      startOffset: 0.07,
+      duration: 0.11,
+      peakGain: 0.08
+    });
+  }
+
+  function playError() {
+    var ctx = getContext();
+    if (!ctx) return;
+    scheduleTone(ctx, {
+      type: 'triangle',
+      startFreq: 220,
+      endFreq: 205,
+      startOffset: 0,
+      duration: 0.09,
+      peakGain: 0.07
+    });
+    scheduleTone(ctx, {
+      type: 'triangle',
+      startFreq: 165,
+      endFreq: 150,
+      startOffset: 0.1,
+      duration: 0.12,
+      peakGain: 0.07
+    });
+  }
+
+  function playComplete() {
+    var ctx = getContext();
+    if (!ctx) return;
+    var notes = [523.25, 659.25, 783.99, 1046.5];
+    for (var i = 0; i < notes.length; i++) {
+      scheduleTone(ctx, {
+        type: 'sine',
+        startFreq: notes[i],
+        endFreq: notes[i],
+        startOffset: i * 0.09,
+        duration: i === notes.length - 1 ? 0.18 : 0.11,
+        peakGain: 0.08
+      });
+    }
+  }
+
+  WP.audio = {
+    playClick: playClick,
+    playSuccess: playSuccess,
+    playError: playError,
+    playComplete: playComplete,
+    isMuted: isMuted,
+    setMuted: setMuted,
+    toggleMute: toggleMute,
+    syncButtons: syncButtons,
+    getMuteButtonHtml: getMuteButtonHtml,
+    _hydrate: _hydrate
+  };
+})(window);
+
+;(function (global) {
+  'use strict';
+
+  var WP = (global.WP = global.WP || {});
+  global.WestpoortCore = WP;
+
+  var SVG_NS = 'http://www.w3.org/2000/svg';
+  var STORAGE_PREFIX = 'wp_eng2023_v1_';
+  var CHECK_ICON_SVG =
+    '<svg class="wp-icon-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">' +
+    '<polyline points="3 8.5 6.5 12 13 4.5"/>' +
+    '</svg>';
+
+  var rawConfig = global.__WP_CONFIG__ || {
+    mode: 'standalone',
+    lockedExerciseId: null,
+    qualification: {},
+    kdKerntaken: {},
+    kdWerkprocessen: {},
+    logoSvg: '',
+    exercises: []
+  };
+
+  WP.config = rawConfig;
+  WP._suiteHooks = WP._suiteHooks || null;
+
+  var registry = Object.create(null);
+  var activeSession = null;
+  var initialized = false;
+
+  function isSuiteMode() {
+    return Boolean(WP.config && WP.config.mode === 'suite');
+  }
+
+  function getExerciseMeta(exId) {
+    var list = (WP.config && WP.config.exercises) || [];
+    for (var i = 0; i < list.length; i++) {
+      if (list[i] && list[i].id === exId) {
+        return list[i];
+      }
+    }
+    return {
+      id: String(exId || 'ex'),
+      number: 0,
+      title: 'MBO Engineering Micro-oefening',
+      shortTitle: 'Micro-oefening',
+      difficulty: 'Basis',
+      kdCodes: [],
+      norms: [],
+      durationMin: 10,
+      summary: ''
+    };
+  }
+
+  function getLogoSvg(extraClass) {
+    var svg = (WP.config && typeof WP.config.logoSvg === 'string') ? WP.config.logoSvg : '';
+    if (!svg || !extraClass) return svg;
+    var cleanExtra = String(extraClass).replace(/["<>]/g, '').trim();
+    if (!cleanExtra) return svg;
+    if (/<svg\b[^>]*\bclass="/i.test(svg)) {
+      return svg.replace(/(<svg\b[^>]*\bclass=")([^"]*)"/i, function (_m, p1, p2) {
+        return p1 + p2 + ' ' + cleanExtra + '"';
+      });
+    }
+    return svg.replace(/<svg\b/i, '<svg class="' + cleanExtra + '"');
+  }
+
+  /* =========================================================================
+     Embed Mode Detection (?embed=true / ?embed=1 + cross-origin safe iframe)
+     ========================================================================= */
+  function detectEmbed() {
+    var hasParam = false;
+    try {
+      var params = new URLSearchParams(global.location.search);
+      var val = (params.get('embed') || '').toLowerCase();
+      hasParam = val === 'true' || val === '1';
+    } catch (e) {
+      try {
+        hasParam = /(?:[?&])embed=(?:true|1)(?:&|$)/i.test(
+          String((global.location && global.location.search) || '')
+        );
+      } catch (e2) {
+        hasParam = false;
+      }
+    }
+
+    var inIframe = false;
+    try {
+      inIframe = global.self !== global.top;
+    } catch (e) {
+      inIframe = true;
+    }
+    return hasParam || inIframe;
+  }
+
+  function applyEmbed() {
+    var embedded = detectEmbed();
+    var value = embedded ? 'true' : 'false';
+    if (typeof document !== 'undefined') {
+      if (document.documentElement) {
+        document.documentElement.classList.toggle('is-embed', embedded);
+        document.documentElement.setAttribute('data-embed', value);
+      }
+      if (document.body) {
+        document.body.classList.toggle('is-embed', embedded);
+        document.body.setAttribute('data-embed', value);
+      }
+    }
+    return embedded;
+  }
+
+  WP.embed = {
+    isEmbed: detectEmbed,
+    apply: applyEmbed
+  };
+
+  /* =========================================================================
+     Resilient localStorage + In-Memory Mirror (Safe in Sandboxed Iframes)
+     ========================================================================= */
+  var memStore = new Map();
+  var memAuthoritative = new Set();
+
+  function getNativeStorage() {
+    try {
+      var s = global.localStorage;
+      return s || null;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  function storageGet(key, fallback) {
+    var fullKey = STORAGE_PREFIX + key;
+
+    if (memAuthoritative.has(fullKey)) {
+      if (!memStore.has(fullKey)) {
+        return fallback;
+      }
+      try {
+        return JSON.parse(memStore.get(fullKey));
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    var raw = null;
+    try {
+      var ls = getNativeStorage();
+      if (ls) {
+        raw = ls.getItem(fullKey);
+      }
+    } catch (e) {
+      raw = null;
+    }
+
+    if (raw !== null && raw !== undefined) {
+      try {
+        var parsed = JSON.parse(raw);
+        memStore.set(fullKey, raw);
+        return parsed;
+      } catch (e) {
+        if (memStore.has(fullKey)) {
+          try {
+            return JSON.parse(memStore.get(fullKey));
+          } catch (e2) {
+            return fallback;
+          }
+        }
+        return fallback;
+      }
+    }
+
+    if (memStore.has(fullKey)) {
+      try {
+        return JSON.parse(memStore.get(fullKey));
+      } catch (e) {
+        return fallback;
+      }
+    }
+
+    return fallback;
+  }
+
+  function storageSet(key, value) {
+    var fullKey = STORAGE_PREFIX + key;
+    var raw;
+    try {
+      raw = JSON.stringify(value);
+    } catch (e) {
+      return false;
+    }
+    memStore.set(fullKey, raw);
+    try {
+      var ls = getNativeStorage();
+      if (ls) {
+        ls.setItem(fullKey, raw);
+        memAuthoritative.delete(fullKey);
+        return true;
+      }
+    } catch (e) {
+      memAuthoritative.add(fullKey);
+      return false;
+    }
+    memAuthoritative.add(fullKey);
+    return false;
+  }
+
+  function storageRemove(key) {
+    var fullKey = STORAGE_PREFIX + key;
+    memStore.delete(fullKey);
+    try {
+      var ls = getNativeStorage();
+      if (ls) {
+        ls.removeItem(fullKey);
+        memAuthoritative.delete(fullKey);
+        return;
+      }
+    } catch (e) {
+      memAuthoritative.add(fullKey);
+      return;
+    }
+    memAuthoritative.add(fullKey);
+  }
+
+  function defaultProgress() {
+    return {
+      status: 'not_started',
+      completedSteps: 0,
+      totalSteps: 0,
+      errors: 0,
+      score: null,
+      bestScore: null,
+      passed: false,
+      updatedAt: null
+    };
+  }
+
+  function getProgress(exId) {
+    var saved = storageGet('progress_' + exId, null);
+    if (!saved || typeof saved !== 'object' || Array.isArray(saved)) {
+      return defaultProgress();
+    }
+    return Object.assign(defaultProgress(), saved);
+  }
+
+  function saveProgress(exId, patch) {
+    var prev = getProgress(exId);
+    var next = Object.assign({}, prev, patch || {});
+    if (typeof next.score === 'number' && isFinite(next.score)) {
+      next.bestScore =
+        typeof prev.bestScore === 'number' && isFinite(prev.bestScore)
+          ? Math.max(prev.bestScore, next.score)
+          : next.score;
+    }
+    next.updatedAt = new Date().toISOString();
+    storageSet('progress_' + exId, next);
+    if (WP._suiteHooks && typeof WP._suiteHooks.onProgressChanged === 'function') {
+      try {
+        WP._suiteHooks.onProgressChanged(exId, next);
+      } catch (e) {}
+    }
+    return next;
+  }
+
+  function getAllProgress() {
+    var map = {};
+    var known = ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6'];
+    var cfgList = (WP.config && WP.config.exercises) || [];
+    for (var i = 0; i < cfgList.length; i++) {
+      if (cfgList[i] && cfgList[i].id && known.indexOf(cfgList[i].id) === -1) {
+        known.push(cfgList[i].id);
+      }
+    }
+    for (var j = 0; j < known.length; j++) {
+      map[known[j]] = getProgress(known[j]);
+    }
+    return map;
+  }
+
+  function clearAllStorage(includePreferences) {
+    var matchPrefix = includePreferences ? STORAGE_PREFIX : (STORAGE_PREFIX + 'progress_');
+    var keysToClear = new Set();
+
+    memStore.forEach(function (_val, mk) {
+      if (mk.indexOf(matchPrefix) === 0) {
+        keysToClear.add(mk);
+      }
+    });
+
+    var known = ['ex1', 'ex2', 'ex3', 'ex4', 'ex5', 'ex6'];
+    var cfgList = (WP.config && WP.config.exercises) || [];
+    for (var c = 0; c < cfgList.length; c++) {
+      if (cfgList[c] && cfgList[c].id && known.indexOf(cfgList[c].id) === -1) {
+        known.push(cfgList[c].id);
+      }
+    }
+    for (var e = 0; e < known.length; e++) {
+      keysToClear.add(STORAGE_PREFIX + 'progress_' + known[e]);
+    }
+    if (includePreferences) {
+      keysToClear.add(STORAGE_PREFIX + 'muted');
+    }
+
+    var ls = getNativeStorage();
+    if (ls) {
+      try {
+        for (var j = ls.length - 1; j >= 0; j--) {
+          var k = ls.key(j);
+          if (k && k.indexOf(matchPrefix) === 0) {
+            keysToClear.add(k);
+          }
+        }
+      } catch (err) {}
+    }
+
+    keysToClear.forEach(function (fullKey) {
+      memStore.delete(fullKey);
+      if (!ls) {
+        memAuthoritative.add(fullKey);
+        return;
+      }
+      try {
+        ls.removeItem(fullKey);
+        memAuthoritative.delete(fullKey);
+      } catch (err) {
+        memAuthoritative.add(fullKey);
+      }
+    });
+  }
+
+  WP.storage = {
+    prefix: STORAGE_PREFIX,
+    get: storageGet,
+    set: storageSet,
+    remove: storageRemove,
+    getProgress: getProgress,
+    saveProgress: saveProgress,
+    getAllProgress: getAllProgress,
+    clearAll: clearAllStorage
+  };
+
+  if (WP.audio && typeof WP.audio._hydrate === 'function') {
+    WP.audio._hydrate();
+  }
+
+  /* =========================================================================
+     UI Helpers & Standard Exercise Shell / HudController
+     ========================================================================= */
+  function esc(value) {
+    if (value === null || value === undefined) return '';
+    return String(value)
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
+  }
+
+  function svgEl(tag, attrs, textContent) {
+    var el = document.createElementNS(SVG_NS, tag);
+    if (attrs && typeof attrs === 'object') {
+      var keys = Object.keys(attrs);
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var v = attrs[k];
+        if (v !== null && v !== undefined) {
+          el.setAttribute(k, String(v));
+        }
+      }
+    }
+    if (textContent !== null && textContent !== undefined) {
+      el.textContent = String(textContent);
+    }
+    return el;
+  }
+
+  function createShell(container, opts) {
+    var options = opts || {};
+    var exId = String(options.id || 'ex');
+    var meta = options.meta || getExerciseMeta(exId);
+    var ctx = options._ctx || null;
+    var checklistDefs = Array.isArray(options.checklist) ? options.checklist : [];
+    var glossaryDefs = Array.isArray(options.glossary) ? options.glossary : [];
+    var showScore = Boolean(options.showScore);
+    var passThreshold = typeof options.passThreshold === 'number' ? options.passThreshold : 80;
+    var subtitle = options.subtitle !== undefined ? options.subtitle : (meta.shortTitle || '');
+
+    var bind = function (el, ev, fn, bindOpts) {
+      if (!el) return function () {};
+      if (ctx && typeof ctx.on === 'function') {
+        return ctx.on(el, ev, fn, bindOpts);
+      }
+      el.addEventListener(ev, fn, bindOpts || false);
+      return function () {
+        el.removeEventListener(ev, fn, bindOpts || false);
+      };
+    };
+
+    var badgesHtml = '';
+    if (meta.number) {
+      badgesHtml +=
+        '<span class="wp-badge ' +
+        (meta.isExam ? 'wp-badge-red' : 'wp-badge-dark') +
+        '">Oefening ' +
+        esc(meta.number) +
+        '</span>';
+    }
+    if (meta.difficulty) {
+      badgesHtml += '<span class="wp-badge">' + esc(meta.difficulty) + '</span>';
+    }
+    if (Array.isArray(meta.kdCodes)) {
+      for (var k = 0; k < meta.kdCodes.length; k++) {
+        badgesHtml += '<span class="wp-kd-chip">' + esc(meta.kdCodes[k]) + '</span>';
+      }
+    }
+
+    var glossaryItemsHtml = '';
+    if (glossaryDefs.length > 0) {
+      for (var g = 0; g < glossaryDefs.length; g++) {
+        var item = glossaryDefs[g] || {};
+        glossaryItemsHtml +=
+          '<div class="wp-glossary-item">' +
+          '<dt class="wp-glossary-term">' + esc(item.term || '') + '</dt>' +
+          '<dd class="wp-glossary-desc">' + esc(item.desc || '') + '</dd>' +
+          '</div>';
+      }
+    } else {
+      glossaryItemsHtml =
+        '<div class="wp-glossary-item">' +
+        '<dt class="wp-glossary-term">KD Engineering 2023</dt>' +
+        '<dd class="wp-glossary-desc">Kwalificatiedossier Engineering (Crebonr. 23371, Profiel P1 Technicus engineering 25919).</dd>' +
+        '</div>';
+    }
+
+    var checklistHtml = '';
+    var stepState = Object.create(null);
+    for (var s = 0; s < checklistDefs.length; s++) {
+      var st = checklistDefs[s];
+      if (!st || !st.id) continue;
+      stepState[st.id] = false;
+      checklistHtml +=
+        '<li class="wp-checklist-item" data-testid="checklist-item-' +
+        esc(st.id) +
+        '" data-step-id="' +
+        esc(st.id) +
+        '" data-done="false" data-active="false">' +
+        '<span class="wp-check-icon" aria-hidden="true">' +
+        CHECK_ICON_SVG +
+        '</span>' +
+        '<span class="wp-checklist-text">' +
+        esc(st.label || st.id) +
+        '</span>' +
+        '</li>';
+    }
+
+    var drawerId = exId + '-glossary-drawer';
+    var muteHtml = WP.audio && typeof WP.audio.getMuteButtonHtml === 'function'
+      ? WP.audio.getMuteButtonHtml()
+      : '<button type="button" class="wp-btn wp-btn-ghost wp-mute-btn" data-testid="btn-mute-toggle" aria-pressed="false" data-muted="false">Geluid aan</button>';
+
+    var scorePillHtml = showScore
+      ? '<div class="wp-hud-pill wp-hud-score" data-testid="hud-score" data-pass-state="pass">' +
+        '<span>Score:</span>' +
+        '<strong data-testid="score-value">100%</strong>' +
+        '</div>'
+      : '';
+
+    var initialFb = options.initialFeedback || {
+      type: 'info',
+      title: meta.title || 'Aan de slag',
+      message: meta.summary || 'Doorloop de stappen op de checklist om deze praktijksimulatie af te ronden.',
+      norm: (Array.isArray(meta.norms) && meta.norms[0]) ? meta.norms[0] : ''
+    };
+
+    var totalSteps = Object.keys(stepState).length;
+
+    container.innerHTML =
+      '<div class="wp-exercise-root" data-testid="exercise-root" data-exercise-id="' + esc(exId) + '">' +
+        '<section class="wp-hud wp-no-print" data-testid="exercise-hud" aria-label="Voortgang en bediening">' +
+          '<div class="wp-hud-top">' +
+            '<div class="wp-hud-title-group">' +
+              '<div class="wp-hud-badges">' + badgesHtml + '</div>' +
+              '<h1 class="wp-hud-title">' + esc(options.title || meta.title || 'Micro-oefening') + '</h1>' +
+              (subtitle ? '<p class="wp-hud-subtitle">' + esc(subtitle) + '</p>' : '') +
+            '</div>' +
+            '<div class="wp-hud-actions">' +
+              '<button type="button" class="wp-btn wp-btn-secondary" data-testid="btn-glossary-toggle" aria-expanded="false" aria-controls="' + esc(drawerId) + '">' +
+                'Begrippen &amp; Normen' +
+              '</button>' +
+              muteHtml +
+              '<button type="button" class="wp-btn wp-btn-outline" data-testid="btn-reset">Opnieuw</button>' +
+            '</div>' +
+          '</div>' +
+          '<div class="wp-hud-metrics">' +
+            '<div class="wp-hud-progress-wrap">' +
+              '<div class="wp-hud-progress-meta">' +
+                '<span class="wp-hud-metric-label">Voortgang</span>' +
+                '<span data-testid="hud-progress">0 / ' + totalSteps + ' stappen</span>' +
+              '</div>' +
+              '<div class="wp-progress-track">' +
+                '<div class="wp-progress-fill" data-testid="hud-progress-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" style="width: 0%"></div>' +
+              '</div>' +
+            '</div>' +
+            '<div class="wp-hud-pill wp-hud-errors" data-testid="hud-error-count" data-has-errors="false">' +
+              '<span>Fouten:</span>' +
+              '<strong data-testid="error-count-value">0</strong>' +
+            '</div>' +
+            scorePillHtml +
+          '</div>' +
+        '</section>' +
+
+        '<section id="' + esc(drawerId) + '" class="wp-glossary-drawer wp-no-print" data-testid="glossary-drawer" aria-label="Begrippen en normen" hidden>' +
+          '<div class="wp-glossary-header">' +
+            '<h2 class="wp-glossary-title">Begrippen &amp; Normen (KD Engineering 2023)</h2>' +
+            '<button type="button" class="wp-btn wp-btn-ghost wp-glossary-close" aria-label="Sluit begrippenlijst">Sluiten &#10005;</button>' +
+          '</div>' +
+          '<dl class="wp-glossary-grid">' + glossaryItemsHtml + '</dl>' +
+        '</section>' +
+
+        '<section class="wp-feedback-banner wp-no-print" data-testid="feedback-banner" data-feedback-type="' + esc(initialFb.type || 'info') + '" role="status" aria-live="polite">' +
+          '<div class="wp-feedback-body">' +
+            '<div class="wp-feedback-head">' +
+              '<strong class="wp-feedback-title" data-testid="feedback-title">' + esc(initialFb.title || '') + '</strong>' +
+              '<span class="wp-feedback-norm" data-testid="feedback-norm"' + (initialFb.norm ? '' : ' hidden') + '>' + esc(initialFb.norm || '') + '</span>' +
+            '</div>' +
+            '<p class="wp-feedback-message" data-testid="feedback-message">' + esc(initialFb.message || '') + '</p>' +
+          '</div>' +
+        '</section>' +
+
+        '<div class="wp-workspace-grid">' +
+          '<div class="wp-stage">' +
+            '<div class="wp-banner-slot" data-wp-slot="banner" hidden></div>' +
+            '<div class="wp-workspace-stage wp-card wp-stage-card" data-wp-slot="workspace"></div>' +
+          '</div>' +
+          '<aside class="wp-sidebar wp-no-print">' +
+            '<section class="wp-card wp-inspector-panel" data-testid="inspector-panel" aria-label="Inspectie en bediening"></section>' +
+            '<section class="wp-card wp-checklist-card" aria-label="Voortgangschecklist">' +
+              '<h2 class="wp-card-title">Voortgangschecklist</h2>' +
+              '<ol class="wp-checklist" data-testid="checklist">' + checklistHtml + '</ol>' +
+            '</section>' +
+          '</aside>' +
+        '</div>' +
+      '</div>';
+
+    var rootEl = container.querySelector('[data-testid="exercise-root"]');
+    var workspaceEl = rootEl.querySelector('[data-wp-slot="workspace"]');
+    var inspectorEl = rootEl.querySelector('[data-testid="inspector-panel"]');
+    var bannerSlotEl = rootEl.querySelector('[data-wp-slot="banner"]');
+    var progressTextEl = rootEl.querySelector('[data-testid="hud-progress"]');
+    var progressBarEl = rootEl.querySelector('[data-testid="hud-progress-bar"]');
+    var errorPillEl = rootEl.querySelector('[data-testid="hud-error-count"]');
+    var errorValEl = rootEl.querySelector('[data-testid="error-count-value"]');
+    var scorePillEl = rootEl.querySelector('[data-testid="hud-score"]');
+    var scoreValEl = rootEl.querySelector('[data-testid="score-value"]');
+    var glossaryBtn = rootEl.querySelector('[data-testid="btn-glossary-toggle"]');
+    var glossaryDrawer = rootEl.querySelector('[data-testid="glossary-drawer"]');
+    var glossaryCloseBtn = rootEl.querySelector('.wp-glossary-close');
+    var muteBtn = rootEl.querySelector('[data-testid="btn-mute-toggle"]');
+    var resetBtn = rootEl.querySelector('[data-testid="btn-reset"]');
+    var feedbackBannerEl = rootEl.querySelector('[data-testid="feedback-banner"]');
+    var feedbackTitleEl = rootEl.querySelector('[data-testid="feedback-title"]');
+    var feedbackMsgEl = rootEl.querySelector('[data-testid="feedback-message"]');
+    var feedbackNormEl = rootEl.querySelector('[data-testid="feedback-norm"]');
+    var checklistEl = rootEl.querySelector('[data-testid="checklist"]');
+
+    var errorCount = 0;
+    var currentScore = showScore ? 100 : null;
+
+    function toggleGlossary(forceOpen) {
+      var nextOpen = typeof forceOpen === 'boolean' ? forceOpen : glossaryDrawer.hidden;
+      glossaryDrawer.hidden = !nextOpen;
+      glossaryBtn.setAttribute('aria-expanded', nextOpen ? 'true' : 'false');
+      if (WP.audio) WP.audio.playClick();
+    }
+
+    bind(glossaryBtn, 'click', function () {
+      toggleGlossary();
+    });
+
+    bind(glossaryCloseBtn, 'click', function () {
+      toggleGlossary(false);
+    });
+
+    bind(muteBtn, 'click', function () {
+      if (WP.audio && typeof WP.audio.toggleMute === 'function') {
+        WP.audio.toggleMute();
+      }
+    });
+
+    bind(resetBtn, 'click', function () {
+      if (typeof options.onReset === 'function') {
+        options.onReset();
+      } else if (ctx && typeof ctx.requestReset === 'function') {
+        ctx.requestReset();
+      } else {
+        if (WP.audio) WP.audio.playClick();
+        WP.mountExercise(exId);
+      }
+    });
+
+    if (WP.audio && typeof WP.audio.syncButtons === 'function') {
+      WP.audio.syncButtons(rootEl);
+    }
+
+    function countDoneSteps() {
+      var keys = Object.keys(stepState);
+      var count = 0;
+      for (var i = 0; i < keys.length; i++) {
+        if (stepState[keys[i]]) count++;
+      }
+      return count;
+    }
+
+    function syncProgressBar() {
+      var done = countDoneSteps();
+      var pct = totalSteps > 0 ? Math.round((done / totalSteps) * 100) : 0;
+      progressTextEl.textContent = done + ' / ' + totalSteps + ' stappen';
+      progressBarEl.style.width = pct + '%';
+      progressBarEl.setAttribute('aria-valuenow', String(pct));
+      progressBarEl.setAttribute('data-complete', totalSteps > 0 && done === totalSteps ? 'true' : 'false');
+      return done;
+    }
+
+    function setStepDone(stepId, done) {
+      var isDone = done !== false;
+      var targetStepId = String(stepId === null || stepId === undefined ? '' : stepId);
+      if (Object.prototype.hasOwnProperty.call(stepState, targetStepId)) {
+        stepState[targetStepId] = isDone;
+      }
+      var itemEl = null;
+      var items = checklistEl.querySelectorAll('.wp-checklist-item');
+      for (var idx = 0; idx < items.length; idx++) {
+        if (items[idx].getAttribute('data-step-id') === targetStepId) {
+          itemEl = items[idx];
+          break;
+        }
+      }
+      if (itemEl) {
+        itemEl.setAttribute('data-done', isDone ? 'true' : 'false');
+        if (isDone) {
+          itemEl.setAttribute('data-active', 'false');
+        }
+      }
+      var prev = getProgress(exId);
+      var doneCount = syncProgressBar();
+      var allDone = totalSteps > 0 && doneCount === totalSteps;
+      var nextStatus;
+      var nextPassed = Boolean(prev.passed);
+
+      if (prev.status === 'completed' && (!meta.isExam || prev.passed === true)) {
+        nextStatus = 'completed';
+        nextPassed = Boolean(prev.passed);
+      } else if (meta.isExam) {
+        nextStatus = doneCount > 0 ? 'in_progress' : (prev.status === 'failed' ? 'failed' : 'not_started');
+      } else if (allDone) {
+        nextStatus = 'completed';
+        nextPassed = true;
+      } else if (doneCount > 0) {
+        nextStatus = 'in_progress';
+      } else {
+        nextStatus = prev.status === 'failed' ? 'failed' : 'not_started';
+      }
+
+      var patch = {
+        status: nextStatus,
+        passed: nextPassed,
+        completedSteps: doneCount,
+        totalSteps: totalSteps,
+        errors: errorCount
+      };
+      saveProgress(exId, patch);
+      return doneCount;
+    }
+
+    function setStepActive(stepId) {
+      var items = checklistEl.querySelectorAll('.wp-checklist-item');
+      for (var i = 0; i < items.length; i++) {
+        var match = items[i].getAttribute('data-step-id') === String(stepId || '');
+        items[i].setAttribute('data-active', match ? 'true' : 'false');
+      }
+    }
+
+    function isAllDone() {
+      return totalSteps > 0 && countDoneSteps() === totalSteps;
+    }
+
+    function getErrorCount() {
+      return errorCount;
+    }
+
+    function setErrors(n) {
+      var val = Math.max(0, Math.round(Number(n) || 0));
+      errorCount = val;
+      errorValEl.textContent = String(val);
+      errorPillEl.setAttribute('data-has-errors', val > 0 ? 'true' : 'false');
+      return errorCount;
+    }
+
+    function incrementErrors(delta) {
+      var step = typeof delta === 'number' && isFinite(delta) ? delta : 1;
+      var next = setErrors(errorCount + step);
+      saveProgress(exId, {
+        errors: next,
+        completedSteps: countDoneSteps(),
+        totalSteps: totalSteps
+      });
+      return next;
+    }
+
+    function setScore(pct) {
+      var clamped = Math.max(0, Math.min(100, Math.round(Number(pct) || 0)));
+      currentScore = clamped;
+      if (scoreValEl) {
+        scoreValEl.textContent = clamped + '%';
+      }
+      if (scorePillEl) {
+        scorePillEl.setAttribute('data-pass-state', clamped >= passThreshold ? 'pass' : 'fail');
+      }
+      saveProgress(exId, {
+        score: clamped,
+        errors: errorCount,
+        completedSteps: countDoneSteps(),
+        totalSteps: totalSteps
+      });
+      return clamped;
+    }
+
+    function getScore() {
+      return currentScore;
+    }
+
+    function setFeedback(fb) {
+      var data = fb || {};
+      var type = data.type || 'info';
+      feedbackBannerEl.setAttribute('data-feedback-type', type);
+      feedbackTitleEl.textContent = data.title !== undefined ? String(data.title) : '';
+      feedbackMsgEl.textContent = data.message !== undefined ? String(data.message) : '';
+      if (data.norm) {
+        feedbackNormEl.textContent = String(data.norm);
+        feedbackNormEl.hidden = false;
+      } else {
+        feedbackNormEl.textContent = '';
+        feedbackNormEl.hidden = true;
+      }
+    }
+
+    function showCompletion(cfg) {
+      var c = cfg || {};
+      var isPassed = c.passed !== false;
+      var stats = Array.isArray(c.stats) ? c.stats : [];
+      var statsHtml = '';
+      for (var i = 0; i < stats.length; i++) {
+        var st = stats[i] || {};
+        statsHtml +=
+          '<div class="wp-completion-stat"><span>' +
+          esc(st.label || '') +
+          ':</span> <strong>' +
+          esc(st.value !== undefined ? st.value : '') +
+          '</strong></div>';
+      }
+
+      var showRetry = c.showResetButton !== false;
+
+      bannerSlotEl.hidden = false;
+      bannerSlotEl.innerHTML =
+        '<section class="wp-completion-panel" data-testid="completion-panel" data-passed="' + (isPassed ? 'true' : 'false') + '" aria-live="polite">' +
+          '<div class="wp-completion-chrome wp-no-print">' +
+            '<div class="wp-completion-head">' +
+              '<span class="wp-badge ' + (isPassed ? 'wp-badge-success' : 'wp-badge-red') + '">' +
+                (isPassed ? 'Afgerond' : 'Nog niet geslaagd') +
+              '</span>' +
+              '<h2 class="wp-completion-title">' + esc(c.title || (isPassed ? 'Oefening voltooid!' : 'Nog niet geslaagd')) + '</h2>' +
+            '</div>' +
+            (c.summary ? '<p class="wp-completion-summary">' + esc(c.summary) + '</p>' : '') +
+            (statsHtml ? '<div class="wp-completion-stats">' + statsHtml + '</div>' : '') +
+            '<div class="wp-completion-actions" data-wp-completion-actions="true">' +
+              (showRetry ? '<button type="button" class="wp-btn wp-btn-secondary" data-wp-action="retry-exercise">Opnieuw oefenen</button>' : '') +
+            '</div>' +
+          '</div>' +
+          '<div class="wp-completion-extra">' + (c.extraHtml || '') + '</div>' +
+        '</section>';
+
+      var panelEl = bannerSlotEl.querySelector('[data-testid="completion-panel"]');
+      var actionsEl = bannerSlotEl.querySelector('[data-wp-completion-actions="true"]');
+      var retryBtn = actionsEl ? actionsEl.querySelector('[data-wp-action="retry-exercise"]') : null;
+      if (retryBtn) {
+        bind(retryBtn, 'click', function () {
+          if (typeof options.onReset === 'function') {
+            options.onReset();
+          } else if (ctx && typeof ctx.requestReset === 'function') {
+            ctx.requestReset();
+          } else {
+            if (WP.audio) WP.audio.playClick();
+            WP.mountExercise(exId);
+          }
+        });
+      }
+
+      if (isSuiteMode() && WP._suiteHooks && typeof WP._suiteHooks.renderCompletionActions === 'function' && actionsEl) {
+        try {
+          WP._suiteHooks.renderCompletionActions(actionsEl, exId, isPassed);
+        } catch (e) {}
+      }
+
+      var doneCount = countDoneSteps();
+      var savePatch = {
+        status: isPassed ? 'completed' : 'failed',
+        passed: isPassed,
+        completedSteps: doneCount,
+        totalSteps: totalSteps,
+        errors: errorCount
+      };
+      if (showScore && currentScore !== null) {
+        savePatch.score = currentScore;
+      }
+      saveProgress(exId, savePatch);
+
+      if (WP.audio) {
+        if (isPassed) {
+          WP.audio.playComplete();
+        } else {
+          WP.audio.playError();
+        }
+      }
+      return panelEl;
+    }
+
+    function hideCompletion() {
+      bannerSlotEl.innerHTML = '';
+      bannerSlotEl.hidden = true;
+    }
+
+    return {
+      rootEl: rootEl,
+      workspaceEl: workspaceEl,
+      inspectorEl: inspectorEl,
+      bannerSlotEl: bannerSlotEl,
+      setStepDone: setStepDone,
+      setStepActive: setStepActive,
+      isAllDone: isAllDone,
+      getErrorCount: getErrorCount,
+      incrementErrors: incrementErrors,
+      setErrors: setErrors,
+      setScore: setScore,
+      getScore: getScore,
+      setFeedback: setFeedback,
+      showCompletion: showCompletion,
+      hideCompletion: hideCompletion
+    };
+  }
+
+  WP.ui = {
+    esc: esc,
+    svgEl: svgEl,
+    createShell: createShell
+  };
+
+  /* =========================================================================
+     Zero-Leak Exercise Registry & Lifecycle Manager
+     ========================================================================= */
+  function registerSuiteHooks(hooks) {
+    if (hooks && typeof hooks === 'object') {
+      WP._suiteHooks = hooks;
+    }
+  }
+
+  function registerExercise(id, def) {
+    if (typeof id !== 'string' || !id || !def || typeof def.mount !== 'function') {
+      return;
+    }
+    registry[id] = def;
+  }
+
+  function hasExercise(id) {
+    return Boolean(registry[id]);
+  }
+
+  function getRegisteredExercises() {
+    return Object.keys(registry);
+  }
+
+  function unmountCurrent() {
+    var session = activeSession;
+    if (!session) return;
+    session.disposed = true;
+    activeSession = null;
+
+    if (session.handle && typeof session.handle.unmount === 'function') {
+      try {
+        session.handle.unmount();
+      } catch (e) {}
+    }
+
+    for (var i = session.cleanups.length - 1; i >= 0; i--) {
+      try {
+        session.cleanups[i]();
+      } catch (e) {}
+    }
+    session.cleanups.length = 0;
+
+    if (session.abortController) {
+      try {
+        session.abortController.abort();
+      } catch (e) {}
+    }
+
+    session.timeouts.forEach(function (tid) {
+      try { global.clearTimeout(tid); } catch (e) {}
+    });
+    session.timeouts.clear();
+
+    session.intervals.forEach(function (iid) {
+      try { global.clearInterval(iid); } catch (e) {}
+    });
+    session.intervals.clear();
+
+    session.rafs.forEach(function (rid) {
+      try {
+        if (typeof global.cancelAnimationFrame === 'function') {
+          global.cancelAnimationFrame(rid);
+        }
+      } catch (e) {}
+    });
+    session.rafs.clear();
+
+    if (session.container) {
+      session.container.innerHTML = '';
+    }
+  }
+
+  function createSessionContext(exId, meta, container, session) {
+    var ctx = {
+      id: function (localName) {
+        return exId + '-' + String(localName);
+      },
+      exId: exId,
+      meta: meta,
+      isSuite: isSuiteMode(),
+      isEmbed: detectEmbed(),
+      logoSvg: getLogoSvg(),
+      audio: WP.audio,
+      ui: WP.ui,
+      on: function (target, type, handler, opts) {
+        if (!target || typeof target.addEventListener !== 'function' || typeof handler !== 'function') {
+          return function () {};
+        }
+        var wrapped = function (ev) {
+          if (session.disposed) return;
+          return handler.call(this, ev);
+        };
+        var normalizedOpts;
+        var captureFlag = false;
+        if (typeof opts === 'boolean') {
+          captureFlag = opts;
+          normalizedOpts = { capture: opts };
+        } else {
+          normalizedOpts = Object.assign({}, opts || {});
+          captureFlag = Boolean(normalizedOpts.capture);
+        }
+        if (session.abortController && session.abortController.signal) {
+          normalizedOpts.signal = session.abortController.signal;
+        }
+        target.addEventListener(type, wrapped, normalizedOpts);
+        return function off() {
+          try {
+            target.removeEventListener(type, wrapped, captureFlag);
+          } catch (e) {}
+        };
+      },
+      setTimeout: function (fn, ms) {
+        if (session.disposed || typeof fn !== 'function') return 0;
+        var tid = global.setTimeout(function () {
+          session.timeouts.delete(tid);
+          if (session.disposed) return;
+          fn();
+        }, ms);
+        session.timeouts.add(tid);
+        return tid;
+      },
+      clearTimeout: function (tid) {
+        session.timeouts.delete(tid);
+        try { global.clearTimeout(tid); } catch (e) {}
+      },
+      setInterval: function (fn, ms) {
+        if (session.disposed || typeof fn !== 'function') return 0;
+        var iid = global.setInterval(function () {
+          if (session.disposed) {
+            session.intervals.delete(iid);
+            try { global.clearInterval(iid); } catch (e) {}
+            return;
+          }
+          fn();
+        }, ms);
+        session.intervals.add(iid);
+        return iid;
+      },
+      clearInterval: function (iid) {
+        session.intervals.delete(iid);
+        try { global.clearInterval(iid); } catch (e) {}
+      },
+      raf: function (fn) {
+        if (session.disposed || typeof fn !== 'function') return 0;
+        if (typeof global.requestAnimationFrame !== 'function') {
+          return ctx.setTimeout(function () { fn(Date.now()); }, 16);
+        }
+        var rid = global.requestAnimationFrame(function (ts) {
+          session.rafs.delete(rid);
+          if (session.disposed) return;
+          fn(ts);
+        });
+        session.rafs.add(rid);
+        return rid;
+      },
+      cancelRaf: function (rid) {
+        session.rafs.delete(rid);
+        try {
+          if (typeof global.cancelAnimationFrame === 'function') {
+            global.cancelAnimationFrame(rid);
+          }
+        } catch (e) {}
+      },
+      addCleanup: function (fn) {
+        if (typeof fn !== 'function') return;
+        if (session.disposed) {
+          try { fn(); } catch (e) {}
+          return;
+        }
+        session.cleanups.push(fn);
+      },
+      getProgress: function () {
+        return getProgress(exId);
+      },
+      saveProgress: function (patch) {
+        return saveProgress(exId, patch);
+      },
+      requestReset: function () {
+        if (WP.audio) WP.audio.playClick();
+        mountExercise(exId);
+      },
+      createShell: function (shellOpts) {
+        return createShell(
+          container,
+          Object.assign({}, shellOpts || {}, {
+            id: exId,
+            meta: meta,
+            _ctx: ctx,
+            onReset: function () {
+              ctx.requestReset();
+            }
+          })
+        );
+      }
+    };
+    return ctx;
+  }
+
+  function mountExercise(id) {
+    unmountCurrent();
+
+    var exId = String(id || '');
+    var meta = getExerciseMeta(exId);
+
+    if (WP._suiteHooks && typeof WP._suiteHooks.onBeforeMount === 'function') {
+      try {
+        WP._suiteHooks.onBeforeMount(exId, meta);
+      } catch (e) {}
+    }
+
+    var mountEl = document.getElementById('wp-exercise-mount') || document.getElementById('wp-app');
+    if (!mountEl) return;
+    mountEl.hidden = false;
+    mountEl.innerHTML = '';
+
+    var session = {
+      exId: exId,
+      container: mountEl,
+      disposed: false,
+      abortController: typeof AbortController === 'function' ? new AbortController() : null,
+      timeouts: new Set(),
+      intervals: new Set(),
+      rafs: new Set(),
+      cleanups: [],
+      handle: null
+    };
+    activeSession = session;
+
+    var ctx = createSessionContext(exId, meta, mountEl, session);
+    var def = registry[exId];
+
+    if (!def) {
+      var muteHtml = WP.audio ? WP.audio.getMuteButtonHtml() : '';
+      mountEl.innerHTML =
+        '<div class="wp-exercise-root" data-testid="exercise-root" data-exercise-id="' + esc(exId) + '">' +
+          '<section class="wp-preview-placeholder">' +
+            '<div class="wp-hud-top">' +
+              '<div>' +
+                '<h1 class="wp-hud-title">' + esc(meta.title) + '</h1>' +
+                '<p class="wp-hud-subtitle">Deze oefenmodule is nog niet geladen in deze core-preview.</p>' +
+              '</div>' +
+              '<div class="wp-hud-actions">' + muteHtml + '</div>' +
+            '</div>' +
+          '</section>' +
+        '</div>';
+      var fallbackMute = mountEl.querySelector('[data-testid="btn-mute-toggle"]');
+      if (fallbackMute) {
+        ctx.on(fallbackMute, 'click', function () {
+          if (WP.audio) WP.audio.toggleMute();
+        });
+      }
+    } else {
+      session.handle = def.mount(mountEl, ctx) || null;
+    }
+
+    if (WP.audio && typeof WP.audio.syncButtons === 'function') {
+      WP.audio.syncButtons(mountEl);
+    }
+
+    try {
+      global.scrollTo(0, 0);
+    } catch (e) {}
+  }
+
+  function showMenu() {
+    if (!isSuiteMode() || !WP._suiteHooks || typeof WP._suiteHooks.showMenu !== 'function') {
+      return;
+    }
+    unmountCurrent();
+    var mountEl = document.getElementById('wp-exercise-mount');
+    if (mountEl) {
+      mountEl.innerHTML = '';
+      mountEl.hidden = true;
+    }
+    WP._suiteHooks.showMenu();
+    try {
+      global.scrollTo(0, 0);
+    } catch (e) {}
+  }
+
+  function init() {
+    if (initialized) return;
+    initialized = true;
+    applyEmbed();
+    if (WP.audio && typeof WP.audio._hydrate === 'function') {
+      WP.audio._hydrate();
+    }
+    if (isSuiteMode() && WP._suiteHooks && typeof WP._suiteHooks.showMenu === 'function') {
+      showMenu();
+      return;
+    }
+    var targetId =
+      (WP.config && WP.config.lockedExerciseId) ||
+      (WP.config && WP.config.exercises && WP.config.exercises[0] && WP.config.exercises[0].id) ||
+      getRegisteredExercises()[0] ||
+      '';
+    if (targetId) {
+      mountExercise(targetId);
+    }
+  }
+
+  WP.isSuiteMode = isSuiteMode;
+  WP.getExerciseMeta = getExerciseMeta;
+  WP.getLogoSvg = getLogoSvg;
+  WP.registerSuiteHooks = registerSuiteHooks;
+  WP.registerExercise = registerExercise;
+  WP.hasExercise = hasExercise;
+  WP.getRegisteredExercises = getRegisteredExercises;
+  WP.mountExercise = mountExercise;
+  WP.unmountCurrent = unmountCurrent;
+  WP.showMenu = showMenu;
+  WP.init = init;
+})(window);
+  </script>
+
+  <script>
+;(function () {
+'use strict';
+/* Oefening 6 — Afsluitend Praktijkexamen: Oplevering (SAT), Foutzoeken & Verbetervoorstel (P1-K2-W1..W3, B1-K1, B1-K2) */
+WP.registerExercise('ex6', {
+  id: 'ex6',
+  mount: function (container, ctx) {
+    var PENALTY_PER_ERROR = 6;
+
+    var PRIO_ITEMS = {
+      m1: { key: 'm1', label: 'M1: Lichtscherm bij invoer reageert 0,4 s te traag bij snelle handbeweging', cat: 'Veiligheid', correctRank: '1' },
+      m2: { key: 'm2', label: 'M2: Aandrijfmotor blijft stationair doordraaien bij 10 min geen producten', cat: 'Duurzaamheid / TCO', correctRank: '2' },
+      m3: { key: 'm3', label: 'M3: HMI-knop voor batchteller staat op pagina 2 i.p.v. hoofdscherm', cat: 'Bedieningsgemak', correctRank: '3' },
+      m4: { key: 'm4', label: 'M4: Behuizingsdeur is lichtgrijs i.p.v. bedrijfskleur', cat: 'Cosmetisch', correctRank: '4' }
+    };
+
+    var RATIONALES_M1 = [
+      {
+        id: 1,
+        text: 'Lichtscherm-reactietijd verkorten en stopafstand/veiligheidsafstand herberekenen (EN ISO 13855 / NEN-EN-ISO 12100) om direct letsel- en knelgevaar te voorkomen.',
+        correct: true
+      },
+      {
+        id: 2,
+        text: 'Een waarschuwingssticker plakken zodat operators langzamer werken.',
+        correct: false
+      },
+      {
+        id: 3,
+        text: 'Melding negeren tot de volgende jaarbeurt omdat het cosmetisch is.',
+        correct: false
+      }
+    ];
+
+    var RATIONALES_M2 = [
+      {
+        id: 1,
+        text: 'Automatische stand-by / slaapstand via PLC-timer en frequentieregelaar instellen om energieverbruik, slijtage en TCO duurzaam te verlagen.',
+        correct: true
+      },
+      {
+        id: 2,
+        text: 'Motor altijd laten draaien zodat de transportband warm blijft.',
+        correct: false
+      },
+      {
+        id: 3,
+        text: 'Operators vragen om bij pauzes handmatig de stekker eruit te trekken.',
+        correct: false
+      }
+    ];
+
+    var DOSSIER_DOCS = [
+      { id: 1, title: 'As-built tekeningpakket & elektrische schema’s (Revisie C)', desc: 'Definitieve maatvoering (600 mm), stuklijst en NEN-EN-IEC 60204-1 schema’s.', valid: true },
+      { id: 2, title: 'CE-conformiteitsverklaring & risicobeoordeling', desc: 'Getekende EG/EU-conformiteitsverklaring conform Machinerichtlijn.', valid: true },
+      { id: 3, title: 'Oude concept-offerte zonder revisie of akkoord', desc: 'Verouderd kladbestand uit de voorbereidingsfase zonder handtekening.', valid: false },
+      { id: 4, title: 'SAT-testprotocol & goedgekeurd meetrapport', desc: 'Vastgelegde meetwaarden (R_PE = 0,12 Ω, 24,1 V DC, noodstop 0,0 V) en testrun.', valid: true },
+      { id: 5, title: 'Gebruiks- en onderhoudsprocedure incl. OT back-upplan', desc: 'Actuele instructies, predictive maintenance en IEC 62443 beheerprocedure (P1-K2-W4).', valid: true },
+      { id: 6, title: 'Privé-aantekeningen uit kladblok zonder goedkeuring', desc: 'Persoonlijke losse notities zonder formele revisie of validatie.', valid: false },
+      { id: 7, title: 'Evaluatieverslag proces & product met akkoord', desc: 'Schriftelijke opleverevaluatie afgestemd met opdrachtgever en projectteam (P1-K2-W3).', valid: true }
+    ];
+
+    var hud = ctx.createShell({
+      subtitle: 'Afsluitend praktijkexamen over de volledige engineering life cycle. Behaal ≥ 80% voor het officiële printbare praktijkcertificaat van MBO College Westpoort.',
+      showScore: true,
+      passThreshold: 80,
+      checklist: [
+        { id: 'meas_pe', label: 'Fase 1: Aardingsweerstand PE meten (≤ 0,3 Ω, NEN 3140)' },
+        { id: 'meas_24v', label: 'Fase 1: Voedingsspanning 24V DC meten op G1' },
+        { id: 'meas_estop', label: 'Fase 1: Noodstop-afschakeling meten (0,0 V DC)' },
+        { id: 'sat_valve', label: 'Fase 2: Persluchthoofdafsluiter openen (2,4 → 6,0 bar)' },
+        { id: 'sat_sensor', label: 'Fase 2: Inductieve sensor B1 uitlijnen (12 → 3 mm)' },
+        { id: 'sat_run', label: 'Fase 2: ALARM E-204 resetten & SAT-testrun voltooien' },
+        { id: 'prio', label: 'Fase 3: Verbetervoorstellen M1–M4 prioriteren & onderbouwen' },
+        { id: 'dossier', label: 'Fase 4: Opleverdossier (5 verplichte stukken) goedkeuren' }
+      ],
+      glossary: [
+        {
+          term: 'NEN 3140 & NEN-EN-IEC 60204-1 (Veilig vrijgeven)',
+          desc: 'Vóór inbedrijfstelling meet je de PE-beschermingsleiding (eis ≤ 0,3 Ω volgens NEN 3140 / NEN-EN-IEC 60204-1), de stuurspanning (24V DC) en veilige spanningsafschakeling (0,0 V) bij noodstop.'
+        },
+        {
+          term: 'SAT (Site Acceptance Test)',
+          desc: 'Formele oplevertest op locatie bij de opdrachtgever waarmee je aantoont dat de installatie volledig voldoet aan het PvE (P1-K2-W1).'
+        },
+        {
+          term: 'Verbetervoorstel & Risico-prioritering (P1-K2-W2)',
+          desc: 'Incidenten en gebruikersreacties altijd prioriteren op risico: (1) Veiligheid, (2) Duurzaamheid/bedrijfszekerheid, (3) Bedieningsgemak, (4) Cosmetisch.'
+        },
+        {
+          term: 'Opleverdossier & Evaluatie (P1-K2-W1 / P1-K2-W3)',
+          desc: 'Overdracht van actuele, geaccordeerde documentatie: as-built tekeningen, CE-verklaring, SAT-meetrapport, gebruiks-/onderhoudsprocedures (P1-K2-W4) en evaluatieverslag.'
+        }
+      ],
+      initialFeedback: {
+        type: 'info',
+        title: 'Praktijkexamen gestart — Fase 1: Veilig vrijgeven & doormeten',
+        message: 'Kies rechts eerst de juiste meetstand op de digitale multimeter (Ω of V DC) en klik vervolgens op de 3 meetpunten op de schakelkast.',
+        norm: 'NEN 3140 · NEN-EN-IEC 60204-1 · ≥ 80% voor certificaat'
+      }
+    });
+
+    var state = {
+      phase: 1,
+      score: 100,
+      meterMode: 'vdc',
+      lcdText: '0,00 V DC',
+      lastProbe: null,
+      meas: { pe: false, v24: false, estop: false },
+      satStarted: false,
+      satSelected: null,
+      valveFixed: false,
+      sensorFixed: false,
+      satRunDone: false,
+      prioRank: { m1: '3', m2: '4', m3: '1', m4: '2' },
+      prioOrderOk: false,
+      ratM1: null,
+      ratM2: null,
+      prioDone: false,
+      docDecision: {},
+      dossierDone: false,
+      finished: false,
+      studentName: '',
+      studentClass: ''
+    };
+
+    function penalize(title, msg, norm) {
+      hud.incrementErrors(1);
+      state.score = Math.max(0, state.score - PENALTY_PER_ERROR);
+      hud.setScore(state.score);
+      ctx.audio.playError();
+      hud.setFeedback({
+        type: 'error',
+        title: title,
+        message: msg + ' (-' + PENALTY_PER_ERROR + '% examenscore)',
+        norm: norm || 'Praktijkexamen'
+      });
+    }
+
+    function formatDutchDate() {
+      var d = new Date();
+      var dd = String(d.getDate()).padStart(2, '0');
+      var mm = String(d.getMonth() + 1).padStart(2, '0');
+      return dd + '-' + mm + '-' + d.getFullYear();
+    }
+
+    function renderPhaseBar() {
+      var p1Done = state.meas.pe && state.meas.v24 && state.meas.estop;
+      var p2Done = state.satRunDone;
+      var p3Done = state.prioDone;
+      var p4Done = state.dossierDone;
+      return (
+        '<div style="display:flex;flex-wrap:wrap;gap:0.4rem;margin-bottom:0.65rem;">' +
+          '<button type="button" class="wp-btn ' + (state.phase === 1 ? 'wp-btn-primary' : 'wp-btn-secondary') + '" data-testid="ex6-phase-1" data-phase="1">' +
+            (p1Done ? '&#10003; ' : '') + 'Fase 1: Meten' +
+          '</button>' +
+          '<button type="button" class="wp-btn ' + (state.phase === 2 ? 'wp-btn-primary' : 'wp-btn-secondary') + '" data-testid="ex6-phase-2" data-phase="2">' +
+            (p2Done ? '&#10003; ' : '') + 'Fase 2: SAT Foutzoeken' +
+          '</button>' +
+          '<button type="button" class="wp-btn ' + (state.phase === 3 ? 'wp-btn-primary' : 'wp-btn-secondary') + '" data-testid="ex6-phase-3" data-phase="3">' +
+            (p3Done ? '&#10003; ' : '') + 'Fase 3: Verbetervoorstel' +
+          '</button>' +
+          '<button type="button" class="wp-btn ' + (state.phase === 4 ? 'wp-btn-primary' : 'wp-btn-secondary') + '" data-testid="ex6-phase-4" data-phase="4">' +
+            (p4Done ? '&#10003; ' : '') + 'Fase 4: Opleverdossier' +
+          '</button>' +
+        '</div>'
+      );
+    }
+
+    function renderPhase1Svg() {
+      var modeLabel = state.meterMode === 'ohm' ? 'STAND: Ω CONTINUÏTEIT' : (state.meterMode === 'vdc' ? 'STAND: V DC' : 'STAND: V AC');
+      return (
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.75rem;margin-bottom:0.5rem;border-radius:8px;background:#064E3B;color:#ECFDF5;">' +
+          '<span style="font-size:0.78rem;font-weight:700;letter-spacing:0.03em;">MULTIMETER LCD (' + modeLabel + ')</span>' +
+          '<strong data-testid="ex6-meter-display" class="wp-mono" style="font-size:1.15rem;font-weight:800;color:#6EE7B7;">' + ctx.ui.esc(state.lcdText) + '</strong>' +
+        '</div>' +
+        '<div data-testid="svg-workspace"><svg class="wp-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-label="Digitale multimeter en meetpunten op besturingskast voor vrijgave-inspectie">' +
+          '<rect x="0" y="0" width="920" height="460" rx="10" fill="#E2E8F0"/>' +
+          '<rect x="16" y="16" width="888" height="428" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<text x="34" y="44" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B1918">FASE 1 · VEILIG VRIJGEVEN &amp; DOORMETEN (NEN 3140 / NEN-EN-IEC 60204-1)</text>' +
+
+          /* Digital Multimeter (Left) */
+          '<rect x="44" y="68" width="270" height="352" rx="18" fill="#EAB308" stroke="#854D0E" stroke-width="2.5"/>' +
+          '<rect x="58" y="82" width="242" height="324" rx="12" fill="#1E293B"/>' +
+          '<text x="179" y="106" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="#FACC15">WESTPOORT DMM-3140</text>' +
+          /* LCD screen */
+          '<rect x="74" y="120" width="210" height="78" rx="6" fill="#D1FAE5" stroke="#065F46" stroke-width="2"/>' +
+          '<text x="179" y="164" text-anchor="middle" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="24" font-weight="800" fill="#064E3B">' + ctx.ui.esc(state.lcdText) + '</text>' +
+          '<text x="179" y="188" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#047857">' + modeLabel + '</text>' +
+
+          /* Rotary selector dial visual */
+          '<circle cx="179" cy="276" r="48" fill="#334155" stroke="#94A3B8" stroke-width="2"/>' +
+          '<text x="112" y="254" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="' + (state.meterMode === 'ohm' ? '#FACC15' : '#CBD5E1') + '">Ω</text>' +
+          '<text x="179" y="220" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="' + (state.meterMode === 'vdc' ? '#FACC15' : '#CBD5E1') + '">V DC</text>' +
+          '<text x="246" y="254" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11" font-weight="800" fill="' + (state.meterMode === 'vac' ? '#FACC15' : '#CBD5E1') + '">V AC</text>' +
+          '<line x1="179" y1="276" x2="' + (state.meterMode === 'ohm' ? '144' : (state.meterMode === 'vdc' ? '179' : '214')) + '" y2="' + (state.meterMode === 'vdc' ? '236' : '256') + '" stroke="#ED1A3B" stroke-width="5" stroke-linecap="round"/>' +
+          '<circle cx="179" cy="276" r="8" fill="#F8FAFC"/>' +
+          /* Probe jacks */
+          '<circle cx="128" cy="368" r="14" fill="#111827" stroke="#94A3B8" stroke-width="2"/>' +
+          '<text x="128" y="396" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#E2E8F0">COM</text>' +
+          '<circle cx="230" cy="368" r="14" fill="#DC2626" stroke="#FCA5A5" stroke-width="2"/>' +
+          '<text x="230" y="396" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#FCA5A5">V / Ω</text>' +
+
+          /* Test Panel with 3 Clickable Probe Points (Right) */
+          '<rect x="356" y="68" width="522" height="352" rx="8" fill="#F8FAFC" stroke="#475569" stroke-width="2"/>' +
+          '<text x="380" y="96" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#1B1918">MEETPUNTEN OP SCHAKELKAST +K1 (KLIK OM MEETPENNEN TE PLAATSEN)</text>' +
+
+          /* Probe 1: PE */
+          '<g class="wp-hotspot" data-testid="ex6-probe-pe" data-probe="pe" data-done="' + state.meas.pe + '" tabindex="0" role="button" aria-label="Meetpunt 1: Aardingsweerstand frame naar PE-rail">' +
+            '<rect class="wp-hotspot-ring" x="380" y="114" width="474" height="84" rx="8" fill="' + (state.meas.pe ? '#F0FDF4' : '#FFFFFF') + '" stroke="' + (state.meas.pe ? '#15803D' : '#1E293B') + '" stroke-width="2"/>' +
+            '<circle cx="416" cy="156" r="16" fill="#16A34A" stroke="#FACC15" stroke-width="3"/>' +
+            '<text x="416" y="160" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="900" fill="#FFFFFF">PE</text>' +
+            '<text x="448" y="144" font-family="ui-sans-serif, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B1918">1. Aardingsweerstand Frame ↔ PE-rail</text>' +
+            '<text x="448" y="172" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#52525B">NEN 3140 / 60204-1 · R_PE ≤ 0,3 Ω (Stand: Ω)</text>' +
+            '<text x="842" y="144" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="' + (state.meas.pe ? '#15803D' : '#B45309') + '">' + (state.meas.pe ? '0,12 Ω OK' : 'MEET NU') + '</text>' +
+          '</g>' +
+
+          /* Probe 2: 24V DC */
+          '<g class="wp-hotspot" data-testid="ex6-probe-24v" data-probe="24v" data-done="' + state.meas.v24 + '" tabindex="0" role="button" aria-label="Meetpunt 2: 24V DC voedingsspanning op G1">' +
+            '<rect class="wp-hotspot-ring" x="380" y="216" width="474" height="84" rx="8" fill="' + (state.meas.v24 ? '#F0FDF4' : '#FFFFFF') + '" stroke="' + (state.meas.v24 ? '#15803D' : '#1E293B') + '" stroke-width="2"/>' +
+            '<circle cx="416" cy="258" r="16" fill="#1D4ED8"/>' +
+            '<text x="416" y="262" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="900" fill="#FFFFFF">24V</text>' +
+            '<text x="448" y="246" font-family="ui-sans-serif, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B1918">2. Voedingsspanning G1 (+24V / 0V)</text>' +
+            '<text x="448" y="274" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#52525B">Tolerantie: 24,0 V DC ± 5% (Stand: V DC)</text>' +
+            '<text x="842" y="246" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="' + (state.meas.v24 ? '#15803D' : '#B45309') + '">' + (state.meas.v24 ? '24,1 V OK' : 'MEET NU') + '</text>' +
+          '</g>' +
+
+          /* Probe 3: E-Stop 0.0 V */
+          '<g class="wp-hotspot" data-testid="ex6-probe-estop" data-probe="estop" data-done="' + state.meas.estop + '" tabindex="0" role="button" aria-label="Meetpunt 3: Noodstop-afschakeling op K1 vrijgave">' +
+            '<rect class="wp-hotspot-ring" x="380" y="318" width="474" height="84" rx="8" fill="' + (state.meas.estop ? '#F0FDF4' : '#FFFFFF') + '" stroke="' + (state.meas.estop ? '#15803D' : '#1E293B') + '" stroke-width="2"/>' +
+            '<circle cx="416" cy="360" r="16" fill="#ED1A3B"/>' +
+            '<text x="416" y="364" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="9.5" font-weight="900" fill="#FFFFFF">S0</text>' +
+            '<text x="448" y="348" font-family="ui-sans-serif, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#1B1918">3. K1 Vrijgave bij ingedrukte Noodstop S0</text>' +
+            '<text x="448" y="376" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="#52525B">Eis: 0,0 V DC veilig afgeschakeld (Stand: V DC)</text>' +
+            '<text x="842" y="348" text-anchor="end" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="' + (state.meas.estop ? '#15803D' : '#B45309') + '">' + (state.meas.estop ? '0,0 V OK' : 'MEET NU') + '</text>' +
+          '</g>' +
+        '</svg></div>'
+      );
+    }
+
+    function renderPhase2Svg() {
+      var hasAlarm = state.satStarted && (!state.valveFixed || !state.sensorFixed);
+      var statusLabel = state.satRunDone
+        ? 'SAT CYCLUS GROEN · VRIJGEGEVEN'
+        : hasAlarm
+        ? 'ALARM E-204 · STORING ACTIEF'
+        : state.satStarted
+        ? 'STORINGEN HERSTELD · RESET ALARM'
+        : 'STAND-BY · START SAT-TESTRUN';
+      var statusBg = state.satRunDone ? '#DCFCE7' : (hasAlarm ? '#FEE2E2' : '#EFF6FF');
+      var statusCol = state.satRunDone ? '#15803D' : (hasAlarm ? '#B91C1C' : '#1D4ED8');
+
+      return (
+        '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.55rem 0.75rem;margin-bottom:0.5rem;border-radius:8px;background:' + statusBg + ';border:1px solid ' + statusCol + ';">' +
+          '<span style="font-size:0.78rem;font-weight:800;color:#334155;">HMI SAT-STATUS</span>' +
+          '<strong data-testid="ex6-sat-status" class="wp-mono" style="font-size:0.95rem;font-weight:800;color:' + statusCol + ';">' + statusLabel + '</strong>' +
+        '</div>' +
+        '<div data-testid="svg-workspace"><svg class="wp-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 460" role="img" aria-label="Controlekamer en machinecel tijdens SAT-testrun met luchtdrukmeter en sensor B1">' +
+          '<rect x="0" y="0" width="920" height="460" rx="10" fill="#E2E8F0"/>' +
+          '<rect x="16" y="16" width="888" height="428" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<text x="34" y="44" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B1918">FASE 2 · SITE ACCEPTANCE TEST (SAT) &amp; SYSTEMATISCH FOUTZOEKEN</text>' +
+
+          /* HMI Status Header inside SVG */
+          '<rect x="34" y="62" width="560" height="64" rx="8" fill="' + statusBg + '" stroke="' + statusCol + '" stroke-width="2"/>' +
+          '<text x="54" y="86" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#475569">HMI STATUSMONITOR</text>' +
+          '<text x="54" y="112" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="17" font-weight="800" fill="' + statusCol + '">' + statusLabel + '</text>' +
+
+          /* Beacon light */
+          '<rect x="620" y="62" width="264" height="64" rx="8" fill="#1E293B"/>' +
+          '<circle cx="658" cy="94" r="16" fill="' + (hasAlarm ? '#EF4444' : '#475569') + '" stroke="#FFFFFF" stroke-width="1.5"/>' +
+          '<circle cx="702" cy="94" r="16" fill="' + (state.satRunDone ? '#22C55E' : '#475569') + '" stroke="#FFFFFF" stroke-width="1.5"/>' +
+          '<text x="734" y="90" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="800" fill="#F8FAFC">SIGNAALLAMP</text>' +
+          '<text x="734" y="108" font-family="ui-monospace, Menlo, monospace" font-size="10" fill="' + (state.satRunDone ? '#86EFAC' : '#FCA5A5') + '">' + (state.satRunDone ? 'DRAAIT GROEN' : (hasAlarm ? 'ALARM ROOD' : 'WACHT OP START')) + '</text>' +
+
+          /* Machine cell diagram */
+          '<rect x="34" y="148" width="850" height="276" rx="8" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.5"/>' +
+          /* Conveyor */
+          '<rect x="350" y="328" width="490" height="32" rx="16" fill="#334155"/>' +
+          '<rect x="556" y="292" width="56" height="36" rx="4" fill="#94A3B8" stroke="#0F172A" stroke-width="1.6"/>' +
+          '<text x="584" y="314" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="800" fill="#0F172A">WERKSTUK</text>' +
+
+          /* Hotspot 1: Pneumatic Main Valve & Pressure Gauge */
+          '<g class="wp-hotspot" data-testid="ex6-hotspot-valve" data-sat-spot="valve" data-selected="' + (state.satSelected === 'valve') + '" data-done="' + state.valveFixed + '" tabindex="0" role="button" aria-label="Persluchthoofdafsluiter en manometer inspecteren">' +
+            '<rect class="wp-hotspot-ring" x="56" y="172" width="256" height="224" rx="8" fill="' + (state.valveFixed ? '#F0FDF4' : '#FEF2F2') + '" stroke="' + (state.satSelected === 'valve' ? '#ED1A3B' : (state.valveFixed ? '#15803D' : '#DC2626')) + '" stroke-width="2.5" stroke-dasharray="' + (state.valveFixed ? 'none' : '6 3') + '"/>' +
+            '<text x="184" y="200" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="12" font-weight="800" fill="#1B1918">PERSLUCHT HOOFDAFSLUITER</text>' +
+            '<circle cx="184" cy="264" r="38" fill="#FFFFFF" stroke="#1E293B" stroke-width="2"/>' +
+            '<line x1="184" y1="264" x2="' + (state.valveFixed ? '208' : '158') + '" y2="' + (state.valveFixed ? '244' : '256') + '" stroke="' + (state.valveFixed ? '#15803D' : '#DC2626') + '" stroke-width="3.2" stroke-linecap="round"/>' +
+            '<text x="184" y="328" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="15" font-weight="800" fill="' + (state.valveFixed ? '#15803D' : '#B91C1C') + '">' + (state.valveFixed ? '6,0 bar (OPEN)' : '2,4 bar (TE LAAG!)') + '</text>' +
+            '<text x="184" y="354" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10.5" fill="#52525B">Vereiste systeemdruk: 6,0 bar</text>' +
+            '<text x="184" y="378" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="10" font-weight="700" fill="#334155">KLIK OM TE HERSTELLEN</text>' +
+          '</g>' +
+
+          /* Hotspot 2: Inductive Sensor B1 Alignment */
+          '<g class="wp-hotspot" data-testid="ex6-hotspot-sensor" data-sat-spot="sensor" data-selected="' + (state.satSelected === 'sensor') + '" data-done="' + state.sensorFixed + '" tabindex="0" role="button" aria-label="Inductieve sensor B1 schakelafstand inspecteren">' +
+            '<rect class="wp-hotspot-ring" x="454" y="172" width="276" height="106" rx="8" fill="' + (state.sensorFixed ? '#F0FDF4' : '#FEF2F2') + '" stroke="' + (state.satSelected === 'sensor' ? '#ED1A3B' : (state.sensorFixed ? '#15803D' : '#DC2626')) + '" stroke-width="2.5" stroke-dasharray="' + (state.sensorFixed ? 'none' : '6 3') + '"/>' +
+            '<text x="592" y="198" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="12" font-weight="800" fill="#1B1918">INDUCTIEVE SENSOR B1 (Sn = 4 mm)</text>' +
+            '<text x="592" y="226" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="14" font-weight="800" fill="' + (state.sensorFixed ? '#15803D' : '#B91C1C') + '">' + (state.sensorFixed ? 'Afstand: 3 mm (UITGELIJND OK)' : 'Afstand: 12 mm (SCHEEF / GEEN SIGNAAL!)') + '</text>' +
+            '<text x="592" y="254" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10.5" fill="#52525B">Schakelafstand ≤ 4 mm vereist · Klik om uit te lijnen</text>' +
+          '</g>' +
+        '</svg></div>'
+      );
+    }
+
+    function renderPhase3Svg() {
+      return (
+        '<div data-testid="svg-workspace"><svg class="wp-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 186" role="img" aria-label="Risico- en prioriteitsmatrix voor acceptatietest en verbetervoorstel">' +
+          '<rect x="0" y="0" width="920" height="186" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<rect x="0" y="0" width="920" height="40" rx="10" fill="#1B1918"/>' +
+          '<text x="22" y="25" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF">FASE 3 · ACCEPTATIETEST &amp; VERBETERVOORSTEL PRIORITEREN (P1-K2-W2)</text>' +
+
+          '<rect x="24" y="58" width="204" height="108" rx="8" fill="#FEF2F2" stroke="#FCA5A5" stroke-width="1.6"/>' +
+          '<text x="126" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#B91C1C">PRIORITEIT 1 (KRITIEK)</text>' +
+          '<text x="126" y="114" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1B1918">Machineveiligheid</text>' +
+          '<text x="126" y="140" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10" fill="#52525B">Direct letselgevaar</text>' +
+
+          '<rect x="246" y="58" width="204" height="108" rx="8" fill="#FFFBEB" stroke="#FCD34D" stroke-width="1.6"/>' +
+          '<text x="348" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#B45309">PRIORITEIT 2 (HOOG)</text>' +
+          '<text x="348" y="114" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1B1918">Duurzaamheid &amp; TCO</text>' +
+          '<text x="348" y="140" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10" fill="#52525B">Energie &amp; bedrijfszekerheid</text>' +
+
+          '<rect x="468" y="58" width="204" height="108" rx="8" fill="#EFF6FF" stroke="#93C5FD" stroke-width="1.6"/>' +
+          '<text x="570" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#1D4ED8">PRIORITEIT 3 (MIDDEL)</text>' +
+          '<text x="570" y="114" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1B1918">Ergonomie / HMI</text>' +
+          '<text x="570" y="140" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10" fill="#52525B">Bedieningsgemak</text>' +
+
+          '<rect x="690" y="58" width="204" height="108" rx="8" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.6"/>' +
+          '<text x="792" y="84" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="11.5" font-weight="800" fill="#475569">PRIORITEIT 4 (LAAG)</text>' +
+          '<text x="792" y="114" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="11.5" font-weight="700" fill="#1B1918">Cosmetisch</text>' +
+          '<text x="792" y="140" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10" fill="#52525B">Geen functionele impact</text>' +
+        '</svg></div>'
+      );
+    }
+
+    function renderPhase3ControlsHtml() {
+      var keys = ['m1', 'm2', 'm3', 'm4'];
+      var itemsHtml = '';
+      for (var i = 0; i < keys.length; i++) {
+        var k = keys[i];
+        var item = PRIO_ITEMS[k];
+        var cur = state.prioRank[k];
+        var selId = ctx.id('prio-sel-' + k);
+        itemsHtml +=
+          '<div data-testid="ex6-prio-item-' + k + '" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.65rem 0.75rem;border:1px solid #CBD5E1;border-radius:8px;background:#FFFFFF;">' +
+            '<div style="flex:1 1 260px;font-size:0.83rem;font-weight:700;color:#1B1918;">' + ctx.ui.esc(item.label) + '</div>' +
+            '<div style="display:flex;align-items:center;gap:0.35rem;">' +
+              '<button type="button" class="wp-btn wp-btn-secondary" data-testid="ex6-prio-up-' + k + '" data-move-key="' + k + '" data-move-dir="-1" aria-label="Prioriteit van ' + k.toUpperCase() + ' verhogen">&#9650;</button>' +
+              '<button type="button" class="wp-btn wp-btn-secondary" data-testid="ex6-prio-down-' + k + '" data-move-key="' + k + '" data-move-dir="1" aria-label="Prioriteit van ' + k.toUpperCase() + ' verlagen">&#9660;</button>' +
+              '<select id="' + selId + '" class="wp-select wp-mono" data-testid="ex6-prio-select-' + k + '" data-prio-key="' + k + '" style="width:94px;" aria-label="Prioriteit voor ' + k.toUpperCase() + '">' +
+                '<option value="1"' + (cur === '1' ? ' selected' : '') + '>Prio 1</option>' +
+                '<option value="2"' + (cur === '2' ? ' selected' : '') + '>Prio 2</option>' +
+                '<option value="3"' + (cur === '3' ? ' selected' : '') + '>Prio 3</option>' +
+                '<option value="4"' + (cur === '4' ? ' selected' : '') + '>Prio 4</option>' +
+              '</select>' +
+            '</div>' +
+          '</div>';
+      }
+
+      var ratHtml = '';
+      if (state.prioOrderOk) {
+        var m1Btns = '';
+        for (var a = 0; a < RATIONALES_M1.length; a++) {
+          var r1 = RATIONALES_M1[a];
+          m1Btns +=
+            '<button type="button" class="wp-btn ' + (state.ratM1 === r1.id ? 'wp-btn-dark' : 'wp-btn-secondary') + '" ' +
+            'data-testid="ex6-rationale-m1-' + r1.id + '" data-rm1="' + r1.id + '" aria-pressed="' + (state.ratM1 === r1.id) + '" ' +
+            'style="width:100%;justify-content:flex-start;text-align:left;white-space:normal;font-size:0.81rem;padding:0.55rem 0.7rem;">' + ctx.ui.esc(r1.text) + '</button>';
+        }
+        var m2Btns = '';
+        for (var b = 0; b < RATIONALES_M2.length; b++) {
+          var r2 = RATIONALES_M2[b];
+          m2Btns +=
+            '<button type="button" class="wp-btn ' + (state.ratM2 === r2.id ? 'wp-btn-dark' : 'wp-btn-secondary') + '" ' +
+            'data-testid="ex6-rationale-m2-' + r2.id + '" data-rm2="' + r2.id + '" aria-pressed="' + (state.ratM2 === r2.id) + '" ' +
+            'style="width:100%;justify-content:flex-start;text-align:left;white-space:normal;font-size:0.81rem;padding:0.55rem 0.7rem;">' + ctx.ui.esc(r2.text) + '</button>';
+        }
+        ratHtml =
+          '<div style="margin-top:0.9rem;padding-top:0.85rem;border-top:2px solid #E2E5EA;">' +
+            '<h3 style="margin:0 0 0.45rem;font-size:0.9rem;font-weight:800;">Technische onderbouwing M1 (Prioriteit 1 — Veiligheid):</h3>' +
+            '<div style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.8rem;">' + m1Btns + '</div>' +
+            '<h3 style="margin:0 0 0.45rem;font-size:0.9rem;font-weight:800;">Technische onderbouwing M2 (Prioriteit 2 — Duurzaamheid):</h3>' +
+            '<div style="display:flex;flex-direction:column;gap:0.4rem;margin-bottom:0.8rem;">' + m2Btns + '</div>' +
+            '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-verify-rationale" style="width:100%;">Onderbouwing bevestigen</button>' +
+          '</div>';
+      }
+
+      return (
+        '<div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;">' +
+          itemsHtml +
+          '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-verify-prio" style="margin-top:0.25rem;">Prioriteitsvolgorde M1–M4 controleren</button>' +
+          ratHtml +
+        '</div>'
+      );
+    }
+
+    function renderPhase4Svg() {
+      var acceptedCount = 0;
+      for (var i = 0; i < DOSSIER_DOCS.length; i++) {
+        if (state.docDecision[DOSSIER_DOCS[i].id] === 'accept') acceptedCount++;
+      }
+      return (
+        '<div data-testid="svg-workspace"><svg class="wp-scene" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 156" role="img" aria-label="Opleverdossier voortgangsoverzicht voor overdracht aan opdrachtgever">' +
+          '<rect x="0" y="0" width="920" height="156" rx="10" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.5"/>' +
+          '<rect x="0" y="0" width="920" height="40" rx="10" fill="#1B1918"/>' +
+          '<text x="22" y="25" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="12.5" font-weight="800" fill="#FFFFFF">FASE 4 · OPLEVERDOSSIER &amp; OVERDRACHT OPDRACHTGEVER (P1-K2-W1 / P1-K2-W3)</text>' +
+          '<rect x="26" y="58" width="120" height="74" rx="8" fill="#FEF2F4" stroke="#ED1A3B" stroke-width="2"/>' +
+          '<text x="86" y="92" text-anchor="middle" font-family="ui-monospace, Menlo, monospace" font-size="18" font-weight="800" fill="#ED1A3B">' + acceptedCount + ' / 5</text>' +
+          '<text x="86" y="116" text-anchor="middle" font-family="ui-sans-serif, Arial, sans-serif" font-size="10" font-weight="700" fill="#1B1918">OPGENOMEN</text>' +
+          '<text x="170" y="84" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="13" font-weight="800" fill="#1B1918">Stel het officiële opleverdossier samen uit de 7 aangeleverde documenten</text>' +
+          '<text x="170" y="108" font-family="ui-sans-serif, system-ui, Arial, sans-serif" font-size="11.5" fill="#52525B">Kies bij elk document "Opnemen" (5 verplichte opleverstukken) of "Afwijzen" (2 verouderde/ongekeurde stukken).</text>' +
+          '<text x="170" y="130" font-family="ui-monospace, Menlo, monospace" font-size="10.5" font-weight="700" fill="#15803D">Actuele examenscore: ' + state.score + '% (geslaagd bij ≥ 80% → printbaar Westpoort-certificaat)</text>' +
+        '</svg></div>'
+      );
+    }
+
+    function renderPhase4DocsHtml() {
+      var cards = '';
+      for (var i = 0; i < DOSSIER_DOCS.length; i++) {
+        var doc = DOSSIER_DOCS[i];
+        var dec = state.docDecision[doc.id] || null;
+        cards +=
+          '<div data-testid="ex6-doc-' + doc.id + '" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;padding:0.65rem 0.75rem;border:1px solid ' + (dec === 'accept' ? '#15803D' : (dec === 'reject' ? '#DC2626' : '#CBD5E1')) + ';border-radius:8px;background:' + (dec === 'accept' ? '#F0FDF4' : (dec === 'reject' ? '#FEF2F2' : '#FFFFFF')) + ';">' +
+            '<div style="flex:1 1 280px;">' +
+              '<div style="font-size:0.84rem;font-weight:800;color:#1B1918;">' + ctx.ui.esc(doc.title) + '</div>' +
+              '<div style="font-size:0.76rem;color:#52525B;">' + ctx.ui.esc(doc.desc) + '</div>' +
+            '</div>' +
+            '<div style="display:flex;gap:0.35rem;">' +
+              '<button type="button" class="wp-btn ' + (dec === 'accept' ? 'wp-btn-dark' : 'wp-btn-secondary') + '" data-doc-id="' + doc.id + '" data-doc-act="accept" aria-pressed="' + (dec === 'accept') + '">Opnemen</button>' +
+              '<button type="button" class="wp-btn ' + (dec === 'reject' ? 'wp-btn-danger' : 'wp-btn-secondary') + '" data-doc-id="' + doc.id + '" data-doc-act="reject" aria-pressed="' + (dec === 'reject') + '">Afwijzen</button>' +
+            '</div>' +
+          '</div>';
+      }
+      return (
+        '<div style="margin-top:0.75rem;display:flex;flex-direction:column;gap:0.45rem;">' +
+          cards +
+          '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-submit-dossier" style="margin-top:0.35rem;">Opleverdossier indienen &amp; praktijkexamen afronden</button>' +
+        '</div>'
+      );
+    }
+
+    function handleProbe(probeKey) {
+      state.lastProbe = probeKey;
+      if (probeKey === 'pe') {
+        if (state.meterMode !== 'ohm') {
+          state.lcdText = 'FOUT STAND';
+          penalize(
+            'Verkeerde multimeterstand voor aardingsweerstand!',
+            'Aardingsweerstand (PE) meet je in de Ω-continuïteitsstand op een spanningsloos circuit — niet in V DC of V AC (NEN 3140).',
+            'NEN 3140 · Ω-meting'
+          );
+          renderWorkspace();
+          return;
+        }
+        state.lcdText = '0,12 Ω';
+        state.meas.pe = true;
+        hud.setStepDone('meas_pe', true);
+        ctx.audio.playSuccess();
+        hud.setFeedback({
+          type: 'success',
+          title: 'PE-aardingsweerstand goedgekeurd: 0,12 Ω (≤ 0,3 Ω)',
+          message: 'Conform NEN 3140 en NEN-EN-IEC 60204-1 ligt 0,12 Ω ruim onder de normgrens van 0,3 Ω. De metalen kast en motorsteun zijn veilig geaard.',
+          norm: 'NEN 3140 · NEN-EN-IEC 60204-1 (≤ 0,3 Ω)'
+        });
+      } else if (probeKey === '24v') {
+        if (state.meterMode !== 'vdc') {
+          state.lcdText = 'FOUT STAND';
+          penalize(
+            'Verkeerde multimeterstand voor 24V DC!',
+            'Stuurspanning op voeding G1 is gelijkspanning: zet de multimeter altijd op V DC (nooit op Ω bij een spanningvoerend circuit!).',
+            'NEN-EN-IEC 60204-1 · V DC'
+          );
+          renderWorkspace();
+          return;
+        }
+        state.lcdText = '24,1 V DC';
+        state.meas.v24 = true;
+        hud.setStepDone('meas_24v', true);
+        ctx.audio.playSuccess();
+        hud.setFeedback({
+          type: 'success',
+          title: 'Voedingsspanning G1 goedgekeurd: 24,1 V DC',
+          message: 'De gemeten gelijkspanning van 24,1 V DC ligt keurig binnen de toegestane tolerantie (24 V ± 5%) volgens NEN-EN-IEC 60204-1.',
+          norm: 'NEN-EN-IEC 60204-1'
+        });
+      } else {
+        if (state.meterMode !== 'vdc') {
+          state.lcdText = 'FOUT STAND';
+          penalize(
+            'Verkeerde multimeterstand voor noodstop-vrijgave!',
+            'Controleer de afschakeling van het 24V DC veiligheidsrelais K1 in de V DC-stand.',
+            'NEN-EN-IEC 60204-1 · V DC'
+          );
+          renderWorkspace();
+          return;
+        }
+        state.lcdText = '0,0 V DC';
+        state.meas.estop = true;
+        hud.setStepDone('meas_estop', true);
+        ctx.audio.playSuccess();
+        hud.setFeedback({
+          type: 'success',
+          title: 'Noodstop-afschakeling goedgekeurd: 0,0 V DC',
+          message: 'Met ingedrukte noodstop S0 meet je 0,0 V DC op de K1-vrijgave. Fase 1 is compleet — ga door naar Fase 2 (SAT Foutzoeken)!',
+          norm: 'NEN 3140 · NEN-EN-IEC 60204-1'
+        });
+      }
+      renderWorkspace();
+      renderInspector();
+    }
+
+    function swapRank(key, targetVal) {
+      var oldVal = state.prioRank[key];
+      var keys = ['m1', 'm2', 'm3', 'm4'];
+      for (var i = 0; i < keys.length; i++) {
+        if (keys[i] !== key && state.prioRank[keys[i]] === targetVal) {
+          state.prioRank[keys[i]] = oldVal;
+          break;
+        }
+      }
+      state.prioRank[key] = targetVal;
+    }
+
+    function finishExam() {
+      state.finished = true;
+      var passed = state.score >= 80;
+      var today = formatDutchDate();
+      var nameInputId = ctx.id('cert-name-input');
+      var classInputId = ctx.id('cert-class-input');
+
+      if (passed) {
+        var certHtml =
+          '<div class="wp-no-print" style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:10px;padding:0.9rem 1rem;margin-bottom:1rem;">' +
+            '<h3 style="margin:0 0 0.5rem;font-size:0.92rem;font-weight:800;color:#1B1918;">Certificaat personaliseren &amp; inleveren in Canvas</h3>' +
+            '<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0.6rem;margin-bottom:0.75rem;">' +
+              '<div>' +
+                '<label for="' + nameInputId + '" style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:0.2rem;">Naam van de student:</label>' +
+                '<input id="' + nameInputId + '" type="text" class="wp-input" data-testid="ex6-input-student-name" value="' + ctx.ui.esc(state.studentName) + '" placeholder="Vul je voor- en achternaam in"/>' +
+              '</div>' +
+              '<div>' +
+                '<label for="' + classInputId + '" style="display:block;font-size:0.78rem;font-weight:700;margin-bottom:0.2rem;">Klas / Studentnummer (optioneel):</label>' +
+                '<input id="' + classInputId + '" type="text" class="wp-input" data-testid="ex6-input-student-class" value="' + ctx.ui.esc(state.studentClass) + '" placeholder="bijv. ENG4A"/>' +
+              '</div>' +
+            '</div>' +
+            '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-print">Printen / Opslaan als PDF (A4)</button>' +
+          '</div>' +
+
+          '<article class="wp-certificate" data-testid="ex6-certificate" aria-label="Praktijkcertificaat MBO College Westpoort">' +
+            '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.75rem;padding-bottom:0.9rem;border-bottom:2px solid #E2E5EA;">' +
+              '<div class="wp-cert-logo" data-testid="ex6-cert-logo">' + ctx.logoSvg + '</div>' +
+              '<div style="text-align:right;">' +
+                '<div style="font-size:0.74rem;font-weight:800;color:#ED1A3B;text-transform:uppercase;letter-spacing:0.06em;">Officieel Bewijsstuk Canvas</div>' +
+                '<div class="wp-mono" style="font-size:0.8rem;color:#52525B;">KD Engineering 2023 · Crebonr. 23371</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div style="text-align:center;padding:1.15rem 0 0.9rem;">' +
+              '<h2 style="margin:0;font-size:1.55rem;font-weight:800;color:#1B1918;letter-spacing:-0.02em;">PRAKTIJKCERTIFICAAT</h2>' +
+              '<p style="margin:0.3rem 0 0;font-size:0.92rem;font-weight:600;color:#52525B;">Afsluitend Praktijkexamen — Smart Pick-and-Place Module (SAT)</p>' +
+            '</div>' +
+
+            '<div style="background:#F8FAFC;border:1px solid #E2E5EA;border-left:4px solid #ED1A3B;border-radius:8px;padding:0.9rem 1rem;margin-bottom:0.95rem;text-align:center;">' +
+              '<div style="font-size:0.78rem;color:#52525B;margin-bottom:0.2rem;">Hierbij wordt bevestigd dat</div>' +
+              '<div data-testid="ex6-cert-student-name" style="font-size:1.3rem;font-weight:800;color:#1B1918;min-height:1.7rem;">____________________________</div>' +
+              '<div data-ex6-cert-class="true" style="font-size:0.84rem;font-weight:700;color:#52525B;margin-top:0.15rem;"></div>' +
+              '<div style="font-size:0.84rem;color:#334155;margin-top:0.45rem;">het afsluitend praktijkexamen voor <strong>Technicus engineering (MBO-niveau 4 · Crebonr. 25919)</strong> met goed gevolg heeft afgerond.</div>' +
+            '</div>' +
+
+            '<div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.6rem;margin-bottom:0.95rem;">' +
+              '<div style="border:1px solid #E2E5EA;border-radius:8px;padding:0.55rem;text-align:center;">' +
+                '<div style="font-size:0.72rem;font-weight:700;color:#52525B;">BEHAALDE SCORE</div>' +
+                '<div data-testid="ex6-cert-score" class="wp-mono" style="font-size:1.15rem;font-weight:800;color:#15803D;">' + state.score + '%</div>' +
+              '</div>' +
+              '<div style="border:1px solid #E2E5EA;border-radius:8px;padding:0.55rem;text-align:center;">' +
+                '<div style="font-size:0.72rem;font-weight:700;color:#52525B;">AANTAL FOUTEN</div>' +
+                '<div data-testid="ex6-cert-errors" class="wp-mono" style="font-size:1.15rem;font-weight:800;color:#1B1918;">' + hud.getErrorCount() + '</div>' +
+              '</div>' +
+              '<div style="border:1px solid #E2E5EA;border-radius:8px;padding:0.55rem;text-align:center;">' +
+                '<div style="font-size:0.72rem;font-weight:700;color:#52525B;">DATUM</div>' +
+                '<div data-testid="ex6-cert-date" class="wp-mono" style="font-size:1.05rem;font-weight:800;color:#1B1918;">' + today + '</div>' +
+              '</div>' +
+            '</div>' +
+
+            '<div style="border:1px solid #E2E5EA;border-radius:8px;padding:0.75rem 0.9rem;margin-bottom:0.95rem;">' +
+              '<div style="font-size:0.78rem;font-weight:800;color:#1B1918;margin-bottom:0.35rem;">Getoetste Kerntaken &amp; Werkprocessen (KD Engineering 2023 — Crebonr. 23371 / 25919)</div>' +
+              '<ul style="margin:0;padding-left:1.1rem;font-size:0.78rem;color:#334155;line-height:1.45;">' +
+                '<li><strong>B1-K1 &amp; B1-K2</strong>: Ontwerpt producten of systemen &amp; Begeleidt werk (NEN 3140, IEC 60204-1, ISO 12100)</li>' +
+                '<li><strong>P1-K1</strong>: Bereidt werk voor (as-built tekeningpakket, meetprotocol &amp; planning)</li>' +
+                '<li><strong>P1-K2 (W1, W2, W3, W4)</strong>: Levert systeem op (SAT), doet verbetervoorstellen, evalueert en borgt gebruiks- en onderhoudsprocedures</li>' +
+              '</ul>' +
+            '</div>' +
+
+            '<div style="display:flex;justify-content:space-between;align-items:flex-end;gap:1rem;padding-top:0.65rem;border-top:1px solid #E2E5EA;font-size:0.76rem;color:#52525B;">' +
+              '<div><strong>MBO College Westpoort</strong> · ROC van Amsterdam<br>Opleidingsdomein Techniek en procesindustrie (79020)</div>' +
+              '<div style="text-align:right;">Geldig bij score ≥ 80%<br>Digitaal gegenereerd bewijsstuk</div>' +
+            '</div>' +
+          '</article>';
+
+        var panel = hud.showCompletion({
+          title: 'Geslaagd voor het Praktijkexamen! (' + state.score + '%)',
+          summary: 'Gefeliciteerd! Vul hieronder je naam in en klik op "Printen / Opslaan als PDF" om je certificaat in Canvas in te leveren.',
+          passed: true,
+          stats: [
+            { label: 'Eindscore', value: state.score + '%' },
+            { label: 'Norm', value: '≥ 80% geslaagd' },
+            { label: 'Fouten', value: hud.getErrorCount() }
+          ],
+          extraHtml: certHtml
+        });
+
+        var nameInp = panel.querySelector('[data-testid="ex6-input-student-name"]');
+        var clsInp = panel.querySelector('[data-testid="ex6-input-student-class"]');
+        var nameOut = panel.querySelector('[data-testid="ex6-cert-student-name"]');
+        var clsOut = panel.querySelector('[data-ex6-cert-class]');
+        var printBtn = panel.querySelector('[data-testid="ex6-btn-print"]');
+
+        var syncCertText = function () {
+          state.studentName = nameInp ? nameInp.value : '';
+          state.studentClass = clsInp ? clsInp.value : '';
+          if (nameOut) {
+            nameOut.textContent = state.studentName.trim() ? state.studentName : '____________________________';
+          }
+          if (clsOut) {
+            clsOut.textContent = state.studentClass.trim() ? ('Klas / studentnr.: ' + state.studentClass) : '';
+          }
+        };
+        syncCertText();
+        ctx.on(nameInp, 'input', syncCertText);
+        ctx.on(clsInp, 'input', syncCertText);
+        ctx.on(printBtn, 'click', function () {
+          ctx.audio.playClick();
+          try {
+            window.print();
+          } catch (e) {}
+        });
+      } else {
+        var failHtml =
+          '<div data-testid="ex6-fail-summary" style="background:#FEF2F2;border:1px solid #FCA5A5;border-radius:10px;padding:0.95rem 1rem;">' +
+            '<h3 style="margin:0 0 0.45rem;font-size:0.95rem;font-weight:800;color:#B91C1C;">Verbeterpunten per KD-werkproces (score ' + state.score + '% &lt; 80%)</h3>' +
+            '<p style="margin:0 0 0.6rem;font-size:0.83rem;color:#334155;">Voor het officiële praktijkcertificaat is minimaal <strong>80%</strong> vereist. Herhaal onderstaande onderdelen en doe het examen opnieuw:</p>' +
+            '<ul style="margin:0 0 0.85rem;padding-left:1.15rem;font-size:0.82rem;color:#1B1918;line-height:1.5;">' +
+              '<li><strong>B1-K1 &amp; B1-K2</strong>: Kies altijd de juiste multimeterstand (Ω voor PE ≤ 0,3 Ω conform NEN 3140; V DC voor 24V en noodstop).</li>' +
+              '<li><strong>P1-K1 &amp; P1-K2-W1</strong>: Herstel eerst alle oorzaken van ALARM E-204 (6,0 bar perslucht + 3 mm sensoruitlijning) vóór alarmreset.</li>' +
+              '<li><strong>P1-K2-W2 &amp; P1-K2-W3</strong>: Prioriteer veiligheid altijd op 1, duurzaamheid/TCO op 2 en lever uitsluitend geaccordeerde opleverdocumenten aan.</li>' +
+            '</ul>' +
+            '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-retry-exam">Opnieuw examen doen</button>' +
+          '</div>';
+
+        var failPanel = hud.showCompletion({
+          title: 'Nog niet geslaagd (' + state.score + '% — eis ≥ 80%)',
+          summary: 'Je hebt te veel fouten gemaakt tijdens het praktijkexamen. Bekijk de verbeterpunten per KD-werkproces en herkans direct.',
+          passed: false,
+          showResetButton: false,
+          stats: [
+            { label: 'Behaalde score', value: state.score + '%' },
+            { label: 'Vereist', value: '≥ 80%' },
+            { label: 'Fouten', value: hud.getErrorCount() }
+          ],
+          extraHtml: failHtml
+        });
+
+        var retryBtn = failPanel.querySelector('[data-testid="ex6-btn-retry-exam"]');
+        if (retryBtn) {
+          ctx.on(retryBtn, 'click', function () {
+            ctx.requestReset();
+          });
+        }
+      }
+    }
+
+    function renderWorkspace() {
+      var html = renderPhaseBar();
+      if (state.phase === 1) {
+        html += renderPhase1Svg();
+      } else if (state.phase === 2) {
+        html += renderPhase2Svg();
+      } else if (state.phase === 3) {
+        html += renderPhase3Svg() + renderPhase3ControlsHtml();
+      } else {
+        html += renderPhase4Svg() + renderPhase4DocsHtml();
+      }
+      hud.workspaceEl.innerHTML = html;
+
+      var pBtns = hud.workspaceEl.querySelectorAll('[data-phase]');
+      for (var p = 0; p < pBtns.length; p++) {
+        (function (btn) {
+          ctx.on(btn, 'click', function () {
+            state.phase = Number(btn.getAttribute('data-phase'));
+            ctx.audio.playClick();
+            renderWorkspace();
+            renderInspector();
+          });
+        })(pBtns[p]);
+      }
+
+      if (state.phase === 1) {
+        var probes = hud.workspaceEl.querySelectorAll('[data-probe]');
+        for (var i = 0; i < probes.length; i++) {
+          (function (el) {
+            var pk = el.getAttribute('data-probe');
+            ctx.on(el, 'click', function () { handleProbe(pk); });
+            ctx.on(el, 'keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); handleProbe(pk); } });
+          })(probes[i]);
+        }
+      } else if (state.phase === 2) {
+        var spots = hud.workspaceEl.querySelectorAll('[data-sat-spot]');
+        for (var s = 0; s < spots.length; s++) {
+          (function (el) {
+            var sk = el.getAttribute('data-sat-spot');
+            var pick = function () {
+              state.satSelected = sk;
+              ctx.audio.playClick();
+              renderWorkspace();
+              renderInspector();
+            };
+            ctx.on(el, 'click', pick);
+            ctx.on(el, 'keydown', function (ev) { if (ev.key === 'Enter' || ev.key === ' ') { ev.preventDefault(); pick(); } });
+          })(spots[s]);
+        }
+      } else if (state.phase === 3) {
+        var selects = hud.workspaceEl.querySelectorAll('[data-prio-key]');
+        for (var q = 0; q < selects.length; q++) {
+          (function (sel) {
+            ctx.on(sel, 'change', function () {
+              swapRank(sel.getAttribute('data-prio-key'), sel.value);
+              ctx.audio.playClick();
+              renderWorkspace();
+            });
+          })(selects[q]);
+        }
+        var moveBtns = hud.workspaceEl.querySelectorAll('[data-move-key]');
+        for (var m = 0; m < moveBtns.length; m++) {
+          (function (btn) {
+            ctx.on(btn, 'click', function () {
+              var k = btn.getAttribute('data-move-key');
+              var dir = Number(btn.getAttribute('data-move-dir'));
+              var next = Math.max(1, Math.min(4, Number(state.prioRank[k]) + dir));
+              swapRank(k, String(next));
+              ctx.audio.playClick();
+              renderWorkspace();
+            });
+          })(moveBtns[m]);
+        }
+        ctx.on(hud.workspaceEl.querySelector('[data-testid="ex6-btn-verify-prio"]'), 'click', function () {
+          var ok = state.prioRank.m1 === '1' && state.prioRank.m2 === '2' && state.prioRank.m3 === '3' && state.prioRank.m4 === '4';
+          if (ok) {
+            state.prioOrderOk = true;
+            ctx.audio.playSuccess();
+            hud.setFeedback({
+              type: 'success',
+              title: 'Prioriteitsvolgorde M1 → M2 → M3 → M4 goedgekeurd!',
+              message: 'Veiligheid (M1) gaat altijd vóór duurzaamheid/energie (M2), bedieningsgemak (M3) en cosmetische wensen (M4). Kies nu de technische onderbouwing voor M1 en M2.',
+              norm: 'P1-K2-W2 · Risico-prioritering'
+            });
+            renderWorkspace();
+            renderInspector();
+          } else {
+            penalize(
+              'Onjuiste prioriteitsvolgorde!',
+              'Rangschik streng op risico-impact: Prio 1 = M1 (veiligheid lichtscherm), Prio 2 = M2 (energie/duurzaamheid), Prio 3 = M3 (HMI-gemak), Prio 4 = M4 (cosmetisch).',
+              'P1-K2-W2'
+            );
+          }
+        });
+        if (state.prioOrderOk) {
+          var rm1Btns = hud.workspaceEl.querySelectorAll('[data-rm1]');
+          for (var x = 0; x < rm1Btns.length; x++) {
+            (function (btn) {
+              ctx.on(btn, 'click', function () {
+                state.ratM1 = Number(btn.getAttribute('data-rm1'));
+                ctx.audio.playClick();
+                renderWorkspace();
+              });
+            })(rm1Btns[x]);
+          }
+          var rm2Btns = hud.workspaceEl.querySelectorAll('[data-rm2]');
+          for (var y = 0; y < rm2Btns.length; y++) {
+            (function (btn) {
+              ctx.on(btn, 'click', function () {
+                state.ratM2 = Number(btn.getAttribute('data-rm2'));
+                ctx.audio.playClick();
+                renderWorkspace();
+              });
+            })(rm2Btns[y]);
+          }
+          ctx.on(hud.workspaceEl.querySelector('[data-testid="ex6-btn-verify-rationale"]'), 'click', function () {
+            if (state.ratM1 === 1 && state.ratM2 === 1) {
+              state.prioDone = true;
+              hud.setStepDone('prio', true);
+              hud.setStepActive('dossier');
+              ctx.audio.playSuccess();
+              hud.setFeedback({
+                type: 'success',
+                title: 'Verbetervoorstel & onderbouwing goedgekeurd (P1-K2-W2)!',
+                message: 'Beide technische onderbouwingen zijn normconform en duurzaam. Rond nu Fase 4 (Opleverdossier) af om het examen te voltooien.',
+                norm: 'P1-K2-W2 · EN ISO 13855 · Duurzaamheid'
+              });
+              renderWorkspace();
+              renderInspector();
+            } else {
+              penalize(
+                'Technische onderbouwing onvoldoende!',
+                'Kies bij M1 voor het herberekenen van de stopafstand/reactietijd (EN ISO 13855 / ISO 12100) en bij M2 voor automatische stand-by via PLC-timer en frequentieregelaar.',
+                'P1-K2-W2'
+              );
+            }
+          });
+        }
+      } else {
+        var docBtns = hud.workspaceEl.querySelectorAll('[data-doc-id]');
+        for (var d = 0; d < docBtns.length; d++) {
+          (function (btn) {
+            ctx.on(btn, 'click', function () {
+              var did = Number(btn.getAttribute('data-doc-id'));
+              var act = btn.getAttribute('data-doc-act');
+              state.docDecision[did] = act;
+              ctx.audio.playClick();
+              renderWorkspace();
+            });
+          })(docBtns[d]);
+        }
+        ctx.on(hud.workspaceEl.querySelector('[data-testid="ex6-btn-submit-dossier"]'), 'click', function () {
+          var allOk = true;
+          for (var j = 0; j < DOSSIER_DOCS.length; j++) {
+            var doc = DOSSIER_DOCS[j];
+            var want = doc.valid ? 'accept' : 'reject';
+            if (state.docDecision[doc.id] !== want) {
+              allOk = false;
+              break;
+            }
+          }
+          if (!allOk) {
+            penalize(
+              'Opleverdossier nog niet correct samengesteld!',
+              'Neem alle 5 officiële opleverstukken op (As-built, CE, SAT-rapport, gebruiks-/onderhoudsprocedure en evaluatieverslag) en wijs de oude concept-offerte en privé-aantekeningen af.',
+              'P1-K2-W1 · P1-K2-W3'
+            );
+            return;
+          }
+          state.dossierDone = true;
+          hud.setStepDone('dossier', true);
+          ctx.audio.playSuccess();
+          renderWorkspace();
+          renderInspector();
+          finishExam();
+        });
+      }
+    }
+
+    function renderInspector() {
+      if (state.phase === 1) {
+        hud.inspectorEl.innerHTML =
+          '<h2 class="wp-card-title">Multimeter-stand kiezen</h2>' +
+          '<p style="margin:0 0 0.6rem;font-size:0.8rem;color:#52525B;">Kies eerst de juiste meetstand en klik daarna op het bijbehorende meetpunt in de schakelkast.</p>' +
+          '<div style="display:flex;flex-direction:column;gap:0.45rem;">' +
+            '<button type="button" class="wp-btn ' + (state.meterMode === 'ohm' ? 'wp-btn-dark' : 'wp-btn-secondary') + '" data-testid="ex6-meter-mode-ohm" aria-pressed="' + (state.meterMode === 'ohm') + '" style="width:100%;justify-content:flex-start;">&#937; Continuïteit / Aardweerstand (PE)</button>' +
+            '<button type="button" class="wp-btn ' + (state.meterMode === 'vdc' ? 'wp-btn-dark' : 'wp-btn-secondary') + '" data-testid="ex6-meter-mode-vdc" aria-pressed="' + (state.meterMode === 'vdc') + '" style="width:100%;justify-content:flex-start;">V DC — Gelijkspanning (24V / S0)</button>' +
+            '<button type="button" class="wp-btn ' + (state.meterMode === 'vac' ? 'wp-btn-dark' : 'wp-btn-secondary') + '" data-testid="ex6-meter-mode-vac" aria-pressed="' + (state.meterMode === 'vac') + '" style="width:100%;justify-content:flex-start;">V AC — Wisselspanning (230V)</button>' +
+          '</div>';
+
+        var setMode = function (m) {
+          state.meterMode = m;
+          state.lcdText = m === 'ohm' ? 'OL Ω' : (m === 'vdc' ? '0,00 V DC' : '0,0 V AC');
+          ctx.audio.playClick();
+          renderWorkspace();
+          renderInspector();
+        };
+        ctx.on(hud.inspectorEl.querySelector('[data-testid="ex6-meter-mode-ohm"]'), 'click', function () { setMode('ohm'); });
+        ctx.on(hud.inspectorEl.querySelector('[data-testid="ex6-meter-mode-vdc"]'), 'click', function () { setMode('vdc'); });
+        ctx.on(hud.inspectorEl.querySelector('[data-testid="ex6-meter-mode-vac"]'), 'click', function () { setMode('vac'); });
+      } else if (state.phase === 2) {
+        var detailHtml = '';
+        if (state.satSelected === 'valve') {
+          detailHtml =
+            '<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:0.65rem;margin-bottom:0.65rem;">' +
+              '<div style="font-size:0.82rem;font-weight:800;margin-bottom:0.35rem;">Persluchthoofdafsluiter</div>' +
+              '<p style="margin:0 0 0.55rem;font-size:0.79rem;color:#52525B;">Huidige druk: <strong>' + (state.valveFixed ? '6,0 bar' : '2,4 bar (afsluiter geknepen)') + '</strong>.</p>' +
+              '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-open-valve" style="width:100%;">Hoofdafsluiter volledig openen (6,0 bar)</button>' +
+            '</div>';
+        } else if (state.satSelected === 'sensor') {
+          detailHtml =
+            '<div style="background:#F8FAFC;border:1px solid #CBD5E1;border-radius:8px;padding:0.65rem;margin-bottom:0.65rem;">' +
+              '<div style="font-size:0.82rem;font-weight:800;margin-bottom:0.35rem;">Inductieve sensor B1 (Sn = 4 mm)</div>' +
+              '<p style="margin:0 0 0.55rem;font-size:0.79rem;color:#52525B;">Huidige afstand: <strong>' + (state.sensorFixed ? '3 mm (OK)' : '12 mm (buiten detectiebereik)') + '</strong>.</p>' +
+              '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-align-sensor" style="width:100%;">Sensor B1 uitlijnen op 3 mm</button>' +
+            '</div>';
+        }
+        hud.inspectorEl.innerHTML =
+          '<h2 class="wp-card-title">HMI SAT-Bediening</h2>' +
+          '<div style="display:flex;flex-direction:column;gap:0.45rem;margin-bottom:0.75rem;">' +
+            '<button type="button" class="wp-btn wp-btn-primary" data-testid="ex6-btn-start-sat" style="width:100%;">SAT-testrun starten</button>' +
+            '<button type="button" class="wp-btn wp-btn-secondary" data-testid="ex6-btn-reset-alarm" style="width:100%;">ALARM E-204 resetten &amp; herstarten</button>' +
+          '</div>' +
+          detailHtml +
+          '<p style="margin:0;font-size:0.78rem;color:#52525B;">Start de SAT-testrun, inspecteer de 2 rode storingen links in de machinecel en reset daarna pas het alarm.</p>';
+
+        ctx.on(hud.inspectorEl.querySelector('[data-testid="ex6-btn-start-sat"]'), 'click', function () {
+          state.satStarted = true;
+          ctx.audio.playClick();
+          if (state.valveFixed && state.sensorFixed) {
+            state.satRunDone = true;
+            hud.setStepDone('sat_run', true);
+            ctx.audio.playSuccess();
+            hud.setFeedback({
+              type: 'success',
+              title: 'SAT-testrun 100% geslaagd!',
+              message: 'De Smart Pick-and-Place Module draait storingsvrij op 6,0 bar met betrouwbare B1-detectie. Ga door naar Fase 3 (Verbetervoorstel).',
+              norm: 'P1-K2-W1 · SAT-testprotocol'
+            });
+          } else {
+            hud.setFeedback({
+              type: 'warning',
+              title: 'ALARM E-204 opgetreden tijdens SAT-testrun!',
+              message: 'De machinecel valt in storing. Controleer de luchtdrukmeter (2,4 bar) en de uitlijning van sensor B1 (12 mm) in de tekening.',
+              norm: 'Systematisch foutzoeken · SAT'
+            });
+          }
+          renderWorkspace();
+          renderInspector();
+        });
+
+        ctx.on(hud.inspectorEl.querySelector('[data-testid="ex6-btn-reset-alarm"]'), 'click', function () {
+          if (!state.valveFixed || !state.sensorFixed) {
+            penalize(
+              'Alarm resetten vóór oorzaakherstel is zinloos!',
+              'Los eerst systematisch beide oorzaken op (persluchtafsluiter naar 6,0 bar én sensor B1 uitlijnen naar 3 mm) voordat je ALARM E-204 reset.',
+              'Systematisch foutzoeken'
+            );
+            return;
+          }
+          state.satStarted = true;
+          state.satRunDone = true;
+          hud.setStepDone('sat_run', true);
+          hud.setStepActive('prio');
+          ctx.audio.playSuccess();
+          hud.setFeedback({
+            type: 'success',
+            title: 'ALARM E-204 gereset — SAT-cyclus draait groen!',
+            message: 'Alle meetwaarden zijn nominaal (6,0 bar, B1 = 3 mm) en de machinecel slaagt voor de Site Acceptance Test. Ga door naar Fase 3.',
+            norm: 'P1-K2-W1 · SAT'
+          });
+          renderWorkspace();
+          renderInspector();
+        });
+
+        var valveBtn = hud.inspectorEl.querySelector('[data-testid="ex6-btn-open-valve"]');
+        if (valveBtn) {
+          ctx.on(valveBtn, 'click', function () {
+            state.valveFixed = true;
+            hud.setStepDone('sat_valve', true);
+            ctx.audio.playSuccess();
+            hud.setFeedback({
+              type: 'success',
+              title: 'Persluchthoofdafsluiter geopend — druk hersteld naar 6,0 bar',
+              message: 'De pneumatische cilinders krijgen nu de volledige werkdruk van 6,0 bar.',
+              norm: 'SAT · Pneumatiek'
+            });
+            renderWorkspace();
+            renderInspector();
+          });
+        }
+
+        var sensBtn = hud.inspectorEl.querySelector('[data-testid="ex6-btn-align-sensor"]');
+        if (sensBtn) {
+          ctx.on(sensBtn, 'click', function () {
+            state.sensorFixed = true;
+            hud.setStepDone('sat_sensor', true);
+            ctx.audio.playSuccess();
+            hud.setFeedback({
+              type: 'success',
+              title: 'Inductieve sensor B1 uitgelijnd op 3 mm (≤ 4 mm)',
+              message: 'Het metalen werkstuk valt nu betrouwbaar binnen de nominale schakelafstand (Sn = 4 mm) van sensor B1.',
+              norm: 'SAT · Sensoriek'
+            });
+            renderWorkspace();
+            renderInspector();
+          });
+        }
+      } else if (state.phase === 3) {
+        hud.inspectorEl.innerHTML =
+          '<h2 class="wp-card-title">Acceptatietest (P1-K2-W2)</h2>' +
+          '<p style="margin:0;font-size:0.81rem;color:#52525B;line-height:1.45;">Gebruik de pijlknoppen of keuzelijsten links om de 4 meldingen op prioriteit (1 t/m 4) te zetten. Kies daarna de juiste technische onderbouwing voor de top-2 verbeteringen.</p>';
+      } else {
+        hud.inspectorEl.innerHTML =
+          '<h2 class="wp-card-title">Oplevering (P1-K2-W1 / W3)</h2>' +
+          '<p style="margin:0;font-size:0.81rem;color:#52525B;line-height:1.45;">Keur links alle 7 documenten (5 verplichte stukken <strong>Opnemen</strong>, 2 ongekeurde/oude stukken <strong>Afwijzen</strong>) en dien het opleverdossier in voor je einduitslag.</p>';
+      }
+    }
+
+    hud.setStepActive('meas_pe');
+    hud.setScore(100);
+    renderWorkspace();
+    renderInspector();
+  }
+});
+})();
+  </script>
+  <script>
+    (function () {
+      function boot() {
+        if (window.WP && typeof window.WP.init === 'function') {
+          window.WP.init();
+        }
+      }
+      if (document.body && document.getElementById('wp-exercise-mount')) {
+        boot();
+      }
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', boot, { once: true });
+      } else {
+        boot();
+      }
+    })();
+  </script>
+</body>
+</html>
